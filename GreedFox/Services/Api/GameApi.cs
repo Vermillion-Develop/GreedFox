@@ -60,4 +60,18 @@ public class GameApi : IGameApi
         }
     }
 
+    public async Task<bool> BuyGameAsync(int? userId, int? gameId, bool? status, int? licensionId, DateTime? dateExpired)
+    {
+        try
+        {
+            BuyGameRequestDTO request = new BuyGameRequestDTO() {UserId = userId, GameId = gameId, Status = status, LicensionId = licensionId, DateExpired = dateExpired };
+            var response = await _httpClient.PostAsJsonAsync("api/Game/buyGame", request);
+            return response.IsSuccessStatusCode;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
 }

@@ -73,5 +73,36 @@ namespace GreedFoxBackground.Controllers
             }
         }
 
+        [HttpPost("buyGame")]
+        public async Task <IActionResult> BuyGame([FromBody] BuyGameRequestDTO request)
+        {
+            using var transaction = await _context.Database.BeginTransactionAsync();
+            try
+            {
+                var newGameInLib = new ListGames() 
+                {
+                    GameId = request.GameId,
+                    UserId = request.UserId,
+                    LicensionId = request.LicensionId,
+                    Status = request.Status,
+                    DateActivated = DateTime.UtcNow,
+                    DateExpired = request.DateExpired
+                };
+                if(newGameInLib == null)
+                {
+                    return BadRequest();
+                }
+                await _context.ListGames.AddAsync(newGameInLib);
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+                return StatusCode(200);
+            }
+            catch
+            {
+                await transaction.RollbackAsync();
+                return BadRequest();
+            }
+        }
+
     }
 }

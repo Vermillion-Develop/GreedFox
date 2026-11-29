@@ -76,15 +76,11 @@
                     <Run Foreground="Orange" Text="Цена:"/>
                     <Run Foreground="Orange" Text="{Binding SelectedGame.Cost}"/>
                 </TextBlock>
-                <ListBox ItemsSource="{Binding GettedGenres}">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding GenreName}"/>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>    
-                </ListBox>
-                <Button Margin="0,20,0,0" Content="Купить" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
-
+                <TextBlock FontSize="18" Foreground="Orange">
+                    <Run Text="Жанры:"/>
+                    <Run Text="{Binding Janres}"/>
+                </TextBlock>
+                <Button Command="{Binding BuyTheGameCommand}" Margin="0,20,0,0" Content="Купить" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
             </WrapPanel>
         </Grid>
         <Grid Grid.Row="2" Background="#242424">

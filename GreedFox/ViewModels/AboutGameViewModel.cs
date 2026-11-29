@@ -24,6 +24,15 @@ public partial class AboutGameViewModel : ViewModelBase
     public ObservableCollection<GenresInGameDTO> GettedGenres { get; } = new ObservableCollection<GenresInGameDTO>();
     private IGameApi _gameApi;
 
+    [ObservableProperty]
+    private string? _janres;
+
+    [ObservableProperty]
+    private string? _error;
+
+    [ObservableProperty]
+    private DateTimeOffset? _selectedDate;
+
     public AboutGameViewModel(MainViewModel mainViewModel, GameUI selectedGame)
     {
         _mainWindowModel = mainViewModel;
@@ -50,18 +59,29 @@ public partial class AboutGameViewModel : ViewModelBase
         try
         {
             var list = await _gameApi.GetGenresAsync(SelectedGame.Id);
-            var box = MessageBoxManager.GetMessageBoxStandard("Сука", list.Count.ToString(), ButtonEnum.Ok);
-            await box.ShowAsync();
-            GettedGenres.Clear();
+            Janres = "";
             foreach (var item in list) 
             {
-                GettedGenres.Add(item);
+                Janres += " " + item.GenreName + ",";
             }
         }
         catch
         {
             return;
         }
+    }
+
+    [RelayCommand]
+    private async Task BuyTheGameAsync()
+    {
+        DateTime utcDate = SelectedDate.Value.UtcDateTime; 
+        var response = await _gameApi.BuyGameAsync(LoginedUser.CurrentUser.Id, SelectedGame.Id, true, SelectedGame.GameCategoryId, utcDate);
+        if(response == false)
+        {
+            Error = "Ошибка при покупке";
+            return;
+        }
+        await _mainWindowModel.GoToPrimary();
     }
 
 

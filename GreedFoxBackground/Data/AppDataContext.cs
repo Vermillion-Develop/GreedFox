@@ -19,7 +19,8 @@ public class AppDataContext : DbContext
     public DbSet<GameTheme> GameThemes {get; set;}
     public DbSet<GameCategory> GameCategories {get; set;}
     public DbSet<Genre> Genres {get; set;}
-    public DbSet<GenresInGameDTO> GenresInGames {get; set;}
+    public DbSet<GenresInGame> GenresInGames {get; set;}
+    public DbSet<ListGames> ListGames {get; set;}
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -32,6 +33,7 @@ public class AppDataContext : DbContext
         modelBuilder.Entity<GameCategory>().ToTable("game_category");
         modelBuilder.Entity<GameTheme>().ToTable("game_theme");
         modelBuilder.Entity<Genre>().ToTable("genre");
-        modelBuilder.Entity<GenresInGameDTO>().ToTable("genres_in_game");
+        modelBuilder.Entity<GenresInGame>().ToTable("genres_in_game");
+        modelBuilder.Entity<ListGames>().ToTable("list_games");
     }   
 }
