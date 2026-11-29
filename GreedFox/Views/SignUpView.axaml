@@ -1,0 +1,83 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GreedFox.ViewModels"
+        xmlns:anim="https://github.com/whistyun/AnimatedImage.Avalonia"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="GreedFox.Views.SignUpView"
+        x:DataType="vm:SignUpViewModel">
+        <UserControl.Styles>
+                <Style Selector="Button">
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="Background" Value="#FF6600"/>
+                </Style>
+                <Style Selector="TextBox">
+                        <Setter Property="MaxLength" Value="150"/>
+                </Style>
+                <Style Selector="Button:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="orange"/>
+                        <Setter Property="Foreground" Value="white"/>
+                </Style>
+        </UserControl.Styles>
+        <Grid RowDefinitions="20*, 60*, 20*">
+                <Grid Grid.Row="0" Background="#E85201">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="30,0,0,0">
+                                <Border ClipToBounds="True" Width="100" Height="100" CornerRadius="50">
+                                        <Image Source="/Assets/ProgramImages/fox.jpg"/>
+                                </Border>
+                                <TextBlock Foreground="White" FontSize="28" Margin="15,0,0,0" VerticalAlignment="Center" Text="GreedFox" />
+                        </StackPanel>
+                </Grid>
+                <Grid Grid.Row="1" Background="#242424">
+                        <Grid ColumnDefinitions="49*,2*,49*">
+                                <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Фамилия" />
+                                        <TextBox Text="{Binding Name, Mode=TwoWay}"/>
+                                        <TextBlock Text="Имя" />
+                                        <TextBox Text="{Binding SecondName, Mode=TwoWay}" />
+                                        <TextBlock Text="Отчество" />
+                                        <TextBox Text="{Binding Patronymic, Mode=TwoWay}" />
+                                        <TextBlock Text="Дата рождения" />
+                                        <DatePicker SelectedDate="{Binding DateBirth, Mode=TwoWay}" HorizontalAlignment="Stretch" />
+                                </StackPanel>
+                                <StackPanel  Grid.Column="2">
+                                        <TextBlock Text="Логин" />
+                                        <TextBox Text="{Binding Login}" />
+                                        <TextBlock Text="Пароль" />
+                                        <TextBox Text="{Binding Password}" PasswordChar="*"/>
+                                        <TextBlock Text="Подвердите пароль" />
+                                        <TextBox PasswordChar="*"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,22,0,0">
+                                                <Button  Margin="0,0,5,0" Command="{Binding SignUpCommand}">
+                                                        <StackPanel Orientation="Horizontal">
+                                                                <TextBlock Text="Зарегистрироваться"/>
+                                                                <Image Width="20" Margin="5,0,0,0" Source="/Assets/ProgramImages/finishreg.png" />
+                                                        </StackPanel>
+                                                </Button>
+                                                <Button Command="{Binding ChangePageToStartCommand}">
+                                                        <StackPanel Orientation="Horizontal">
+                                                                <TextBlock Text="Назад"/>
+                                                                <Image Width="20" Margin="5,0,0,0" Source="/Assets/ProgramImages/back.png" />
+                                                        </StackPanel>
+                                                </Button>
+                                        </StackPanel>
+                                </StackPanel>
+                                <Grid.Styles>
+                                        <Style Selector = "TextBlock">
+                                                <Setter Property = "Foreground" Value = "White"/>
+                                                <Setter Property = "Margin" Value = "0,3,0,3"/>
+                                        </Style>              
+                                </Grid.Styles>
+                        </Grid>
+                </Grid>
+                <Grid Grid.Row="2" Background="#242424">
+                        <TextBlock Text="{Binding Error}" Foreground="Red" HorizontalAlignment="Center" />
+                        <StackPanel IsVisible="{Binding FoxVisible}" VerticalAlignment="Bottom" HorizontalAlignment="Right" Orientation="Horizontal">
+                                <TextBlock FontSize="18" Text="{Binding RegText}" Foreground="White" VerticalAlignment="Center" Margin="0,30,10,0" />
+                                <Image Width="100" anim:ImageBehavior.AnimatedSource="avares://GreedFox/Assets/ProgramImages/foxanimation.gif" />
+                        </StackPanel>
+                </Grid>
+        </Grid>
+</UserControl>

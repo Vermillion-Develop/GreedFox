@@ -1,0 +1,109 @@
+using GreedFoxBackground.Data;
+using GreedFoxShared.RequestsDTO;
+using GreedFoxShared.SharedModels;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace GreedFoxBackground.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class UserController : Controller
+    {
+        private readonly AppDataContext _context;
+        public UserController(AppDataContext context)
+        {
+            _context = context;
+        }
+
+        [HttpPost("signUp")]
+        public async Task <IActionResult> SignUp([FromBody] NewUserRequestDTO request)
+        {
+            using var transaction = await _context.Database.BeginTransactionAsync();
+            try
+            {
+                var existedUser = await _context.UserDatalogs.Where(x => x.Login == request.Login).FirstOrDefaultAsync();
+                if(existedUser != null)
+                {
+                    return BadRequest();
+                }
+                var datalog = new Datalogs()
+                {
+                    Login = request.Login,
+                    Password = request.Password//Хеширование
+                };
+                await _context.UserDatalogs.AddAsync(datalog);
+                await _context.SaveChangesAsync();
+
+                var newuser = new User()
+                {
+                  Name = request.Name,
+                  SecondName = request.SecondName,
+                  Patronymic = request.Patronymic,
+                  DateBirth = request.DateBirth,
+                  DateRegistration = DateTime.UtcNow,
+                  DatalogsId = datalog.Id,
+                  RoleId = 3,
+                  StatusUserId = 2,
+                  AdultRateId =  request.AdultId
+                };
+                await _context.Users.AddAsync(newuser);
+                await _context.SaveChangesAsync();
+
+                await transaction.CommitAsync();
+                return StatusCode(200);
+            }
+            catch
+            {
+                await transaction.RollbackAsync();
+                return BadRequest();
+            }
+        }
+
+        [HttpPost("signIn")]
+        public async Task<ActionResult<UserDTO?>> LoginIn([FromBody] SignInRequestDTO request)
+        {
+            try
+            {
+                var searchedUser = await (from u in _context.Users 
+                                        join
+                                        r in _context.Roles on u.RoleId equals r.Id
+                                        join 
+                                        d in _context.UserDatalogs on u.DatalogsId equals d.Id
+                                        join 
+                                        a in _context.AdultRates on u.AdultRateId equals a.Id
+                                        join
+                                        s in _context.StatusesUsers on u.StatusUserId equals s.Id 
+                                        where d.Login == request.Login && d.Password == request.Password select new UserDTO()
+                                        {
+                                            Id = u.Id,
+                                            Name = u.Name,
+                                            SecondName = u.SecondName,
+                                            Patronymic = u.Patronymic,
+
+                                            RoleId = u.RoleId,
+                                            DateBirth = u.DateBirth,
+                                            DatalogsId = u.DatalogsId,
+                                            DateRegistration = u.DateRegistration,
+                                            StatusUserId = u.StatusUserId,
+                                            AdultRateId = u.AdultRateId,
+
+                                            RoleName = r.Name,
+                                            StatusUserName = s.Name,
+                                            AdultRateName = a.Name,
+                                            LoginName = d.Login
+                                        }).FirstOrDefaultAsync();
+                if(searchedUser == null)
+                {
+                    return BadRequest();
+                }
+                return Ok(searchedUser);
+            }
+            catch
+            {
+                return BadRequest();
+            }
+        }
+    }
+}

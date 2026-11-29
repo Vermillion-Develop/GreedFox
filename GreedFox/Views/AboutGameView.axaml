@@ -1,0 +1,94 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GreedFox.ViewModels"
+             xmlns:anim="https://github.com/whistyun/AnimatedImage.Avalonia"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="GreedFox.Views.AboutGameView"
+             x:DataType="vm:AboutGameViewModel">
+    <UserControl.Styles>
+        <Style Selector="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#FF6600"/>
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="MaxLength" Value="150"/>
+        </Style>
+        <Style Selector="Button:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="orange" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+    </UserControl.Styles>
+    <Grid RowDefinitions="20*, 60*, 20*">
+        <Grid Grid.Row="0" Background="#E85201">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="30,0,0,0">
+                <Border ClipToBounds="True" Width="100" Height="100" CornerRadius="50">
+                    <Image Source="/Assets/ProgramImages/fox.jpg"/>
+                </Border>
+                <TextBlock Foreground="White" FontSize="28" Margin="15,0,0,0" VerticalAlignment="Center" Text="GreedFox" />
+            </StackPanel>
+            <ComboBox PlaceholderText="Меню" HorizontalContentAlignment="Center" PlaceholderForeground="White" Background="#242424" HorizontalAlignment="Right" VerticalAlignment="Center" Width="150" Margin="0,0,10,0">
+                <ComboBox.Items>
+                    <Button HorizontalAlignment="Stretch" Content="Заявки на турниры"/>
+                    <Button Command="{Binding OpenShopCommand}" HorizontalAlignment="Stretch" Content="Магазин игр"/>
+                    <Button HorizontalAlignment="Stretch" Content="Комнаты"/>
+                    <Button HorizontalAlignment="Stretch" Content="Библиотека"/>
+                    <Button Command="{Binding QuitCommand}" HorizontalAlignment="Stretch" Content="Выход"/>
+                </ComboBox.Items>
+                <ComboBox.Styles>
+                    <Style Selector="ComboBoxItem">
+                        <Setter Property="Padding" Value="0"/>
+                        <Setter Property="Margin" Value="0"/>
+                        <Setter Property="MinHeight" Value="0"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+                    </Style>
+                </ComboBox.Styles>
+            </ComboBox>
+        </Grid>
+        <Grid Grid.Row="1" ColumnDefinitions="30*, 35*, 35*" Background="#242424">
+            <StackPanel VerticalAlignment="Center" Grid.Column="0">
+                <Border MinHeight="50" MinWidth="50" MaxWidth="250" MaxHeight="250" CornerRadius="50" ClipToBounds="True">
+                    <Image HorizontalAlignment="Center" VerticalAlignment="Center" MinHeight="50" MinWidth="50" MaxWidth="250" MaxHeight="250" Source="{Binding SelectedGame.DehashedPhoto}"/>
+                </Border>
+                <TextBlock Margin="0,15,0,0" FontSize="24" HorizontalAlignment="Center" Foreground="Orange" Text="{Binding SelectedGame.Name}"/>
+            </StackPanel>
+            <WrapPanel HorizontalAlignment="Center" Margin="0,50,0,0" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Vertical">
+                <TextBlock FontSize="18">
+                    <Run Foreground="Orange" Text="Описание:"/>
+                    <Run Foreground="Orange" Text="{Binding SelectedGame.Description}"/>
+                </TextBlock>
+                <TextBlock FontSize="18">
+                    <Run Foreground="Orange" Text="Категория:"/>
+                    <Run Foreground="Orange" Text="{Binding SelectedGame.GameCategoryName}"/>
+                </TextBlock>
+                <TextBlock FontSize="18">
+                    <Run Foreground="Orange" Text="Тема:"/>
+                    <Run Foreground="Orange" Text="{Binding SelectedGame.GameThemeName}"/>
+                </TextBlock>
+                <TextBlock FontSize="18">
+                    <Run Foreground="Orange" Text="Возрастное ограничение:"/>
+                    <Run Foreground="Orange" Text="{Binding SelectedGame.AdultRateName}"/>
+                </TextBlock>
+                <TextBlock FontSize="18">
+                    <Run Foreground="Orange" Text="Цена:"/>
+                    <Run Foreground="Orange" Text="{Binding SelectedGame.Cost}"/>
+                </TextBlock>
+                <ListBox ItemsSource="{Binding GettedGenres}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding GenreName}"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>    
+                </ListBox>
+                <Button Margin="0,20,0,0" Content="Купить" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+
+            </WrapPanel>
+        </Grid>
+        <Grid Grid.Row="2" Background="#242424">
+
+        </Grid>
+    </Grid>
+</UserControl>

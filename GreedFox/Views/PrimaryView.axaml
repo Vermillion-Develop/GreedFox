@@ -1,0 +1,97 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GreedFox.ViewModels"
+             xmlns:anim="https://github.com/whistyun/AnimatedImage.Avalonia"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="GreedFox.Views.PrimaryView"
+             x:DataType="vm:PrimaryViewModel">
+    <UserControl.Styles>
+        <Style Selector="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#FF6600"/>
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="MaxLength" Value="150"/>
+        </Style>
+        <Style Selector="Button:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="orange" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+    </UserControl.Styles>
+    <Grid RowDefinitions="20*, 60*, 20*">
+        <Grid Grid.Row="0" Background="#E85201">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="30,0,0,0">
+                <Border ClipToBounds="True" Width="100" Height="100" CornerRadius="50">
+                    <Image Source="/Assets/ProgramImages/fox.jpg"/>
+                </Border>
+                <TextBlock Foreground="White" FontSize="28" Margin="15,0,0,0" VerticalAlignment="Center" Text="GreedFox" />
+            </StackPanel>
+            <ComboBox PlaceholderText="Меню" HorizontalContentAlignment="Center" PlaceholderForeground="White" Background="#242424" HorizontalAlignment="Right" VerticalAlignment="Center" Width="150" Margin="0,0,10,0">
+                <ComboBox.Items>
+                    <Button Background="#242424" HorizontalAlignment="Stretch" Content="Заявки на турниры"/>
+                    <Button Command="{Binding OpenShopCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Магазин игр"/>
+                    <Button Background="#242424" HorizontalAlignment="Stretch" Content="Комнаты"/>
+                    <Button Background="#242424" HorizontalAlignment="Stretch" Content="Библиотека"/>
+                    <Button Command="{Binding QuitCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Выход"/>
+                </ComboBox.Items>
+                <ComboBox.Styles>
+                    <Style Selector="ComboBoxItem">
+                        <Setter Property="Padding" Value="0"/>
+                        <Setter Property="Margin" Value="0"/>
+                        <Setter Property="MinHeight" Value="0"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+                    </Style>
+                </ComboBox.Styles>
+            </ComboBox>
+        </Grid>
+        <Grid Grid.Row="1" ColumnDefinitions="25*,50*,25*" Background="#242424">
+            <ListBox Grid.ColumnSpan="3" ItemsSource="{Binding UIGames}"  Background="#242424">
+                <ListBox.Styles>
+                    <Style Selector="ListBoxItem">
+                        <Setter Property="Padding" Value="0,0,0,0"/>
+                    </Style>
+                </ListBox.Styles>
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Margin="5" Cursor="hand">
+                            <Border BorderThickness="2" BorderBrush="#E85201" CornerRadius="5">
+                                <Grid VerticalAlignment="Center" HorizontalAlignment="Center" Width="220" Height="220">
+                                    <Button Command="{Binding $parent[ListBox].DataContext.OpenAboutGamePageCommand}" CommandParameter="{Binding}" HorizontalAlignment="Stretch" ZIndex="5" Background="Transparent" VerticalAlignment="Stretch">
+                                    <Button.Styles>
+                                        <Style Selector=":pointerover /template/ ContentPresenter">
+                                            <Setter Property="Background" Value="transparent"/>
+                                        </Style>
+                                    </Button.Styles>
+                                    </Button>
+                                    <StackPanel VerticalAlignment="Center" Orientation="Vertical">
+                                        <Border CornerRadius="25" ClipToBounds="True" MinHeight="25" MinWidth="25" MaxWidth="100" MaxHeight="100">
+                                            <Image MinHeight="25" MinWidth="25" MaxWidth="100" MaxHeight="100" Source="{Binding DehashedPhoto}" />
+                                        </Border>
+                                        <TextBlock Margin="0,25,0,0" FontSize="24" HorizontalAlignment="Center" Text="{Binding Name}"/>
+                                    </StackPanel>
+                                    <Grid.Styles>
+                                        <Style Selector="TextBlock">
+                                            <Setter Property="Foreground" Value="#E85201"/>
+                                        </Style>
+                                    </Grid.Styles>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+        <Grid Grid.Row="2" Background="#242424">
+
+        </Grid>
+    </Grid>
+</UserControl>

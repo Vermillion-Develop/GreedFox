@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GreedFox.ViewModels"
+        xmlns:anim="https://github.com/whistyun/AnimatedImage.Avalonia"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="GreedFox.Views.StartView"
+        x:DataType="vm:StartViewModel">
+        <UserControl.Styles>
+                <Style Selector="Button">
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="Background" Value="#FF6600"/>
+                </Style>
+                <Style Selector="TextBox">
+                        <Setter Property="MaxLength" Value="150"/>
+                </Style>
+                <Style Selector="Button:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="orange" />
+                        <Setter Property="Foreground" Value="White" />
+                </Style>
+        </UserControl.Styles>
+        <Grid RowDefinitions="20*, 60*, 20*">
+                <Grid Grid.Row="0" Background="#E85201">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="30,0,0,0">
+                                <Border ClipToBounds="True" Width="100" Height="100" CornerRadius="50">
+                                        <Image Source="/Assets/ProgramImages/fox.jpg"/>
+                                </Border>
+                                <TextBlock Foreground="White" FontSize="28" Margin="15,0,0,0" VerticalAlignment="Center" Text="GreedFox" />
+                        </StackPanel>
+                </Grid>
+                <Grid Grid.Row="1" ColumnDefinitions="25*,50*,25*" Background="#242424">
+                        <StackPanel VerticalAlignment="Center" Grid.Column="1" Orientation="Vertical">
+                                <TextBlock Foreground="White" Text="Логин"/>
+                                <TextBox Text="{Binding Login}" PlaceholderText="Логин" Margin="0,10,0,10" />
+                                <TextBlock Foreground="White" Text="Пароль" />
+                                <TextBox Text="{Binding Password}" PasswordChar="*" PlaceholderText="Пароль" Margin="0,10,0,10"/>
+                                <TextBlock Margin="0,0,0,5" Text="{Binding Error}" Foreground="Red" HorizontalAlignment="Center" />
+                                <StackPanel Orientation="Horizontal">
+                                        <Button  Command="{Binding SignInCommand}">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <TextBlock VerticalAlignment="Center" Text="Войти"/>
+                                                        <Image Margin="0,2,0,0" Width="20" Height="20" Source="/Assets/ProgramImages/login.png" />
+                                                </StackPanel>
+                                        </Button>
+                                        <Button Margin="5,0,0,0" Command="{Binding ChangePageToRegCommand}">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <TextBlock VerticalAlignment="Center" Text="Регистрация"/>
+                                                        <Image Margin="0,0,0,2" Width="20" Height="20" Source="/Assets/ProgramImages/signUp.png" />
+                                                </StackPanel>
+                                        </Button>
+                                </StackPanel>
+                        </StackPanel>       
+                </Grid>
+                <Grid Grid.Row="2" Background="#242424">
+                        <StackPanel IsVisible="{Binding FoxVisible}" VerticalAlignment="Bottom" HorizontalAlignment="Right" Orientation="Horizontal">
+                                <TextBlock FontSize="18" Text="Загрузка..." Foreground="White" VerticalAlignment="Center" Margin="0,30,10,0" />
+                                <Image Width="100" anim:ImageBehavior.AnimatedSource="avares://GreedFox/Assets/ProgramImages/foxanimation.gif" />
+                        </StackPanel>
+                </Grid>
+
+        </Grid>
+</UserControl>

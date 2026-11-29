@@ -1,0 +1,37 @@
+using System.Threading.Tasks;
+using CommunityToolkit.Mvvm.ComponentModel;
+using GreedFox.Views;
+using GreedFoxShared.SharedModels;
+
+namespace GreedFox.ViewModels;
+
+public partial class MainViewModel : ViewModelBase
+{
+    [ObservableProperty]
+    private object  _currentContentPage;
+
+    public MainViewModel()
+    {
+        CurrentContentPage = new StartViewModel(this);
+    }
+
+    public async Task GoToRegistration()
+    {
+        CurrentContentPage = new SignUpViewModel(this);
+    }
+
+    public async Task GoToStart()
+    {
+        CurrentContentPage = new StartViewModel(this);
+    }
+
+    public async Task GoToPrimary()
+    {
+        CurrentContentPage = new PrimaryViewModel(this);
+    }
+
+    public async Task GoToAboutGame(GameUI selectedGame)
+    {
+        CurrentContentPage = new AboutGameViewModel(this, selectedGame);
+    }
+}

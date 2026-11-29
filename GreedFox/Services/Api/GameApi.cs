@@ -1,0 +1,63 @@
+using Avalonia.Controls;
+using GreedFox.Services.Interfaces;
+using GreedFoxShared.RequestsDTO;
+using GreedFoxShared.SharedModels;
+using MsBox.Avalonia;
+using MsBox.Avalonia.Enums;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Net.Http;
+using System.Net.Http.Json;
+using System.Threading.Tasks;
+
+namespace GreedFox.Services.Api;
+
+public class GameApi : IGameApi
+{
+    private readonly HttpClient _httpClient;
+
+    public GameApi()
+    {
+        _httpClient = new HttpClient { BaseAddress = new Uri("http://100.65.4.111:5000") };
+    }
+
+    public async Task<List<GameDTO?>> GetAllGamesAsync()
+    {
+        try
+        {
+            var response = await _httpClient.GetFromJsonAsync<List<GameDTO?>>("api/Game/getGames");
+            if(response == null)
+            {
+                return new List<GameDTO?>();
+            }
+
+            return response;
+        }
+        catch
+        {
+            return new List<GameDTO?>();
+        }
+    }
+
+    public async Task<List<GenresInGameDTO?>> GetGenresAsync(int gameId)
+    {
+        try
+        {
+            var response = await _httpClient.GetFromJsonAsync<List<GenresInGameDTO?>>($"api/Game/getGenres?gameId={gameId}");
+
+            if (response == null)
+            {
+                var box = MessageBoxManager.GetMessageBoxStandard("Сука","Нулл", ButtonEnum.Ok);
+                return new List<GenresInGameDTO?>();
+            }
+            return response;
+        }
+        catch (Exception ex)
+        {
+            await MessageBoxManager.GetMessageBoxStandard("Ошибка", ex.Message, ButtonEnum.Ok).ShowAsync();
+            return new List<GenresInGameDTO?>();
+        }
+    }
+
+}

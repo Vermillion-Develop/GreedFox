@@ -1,0 +1,31 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="GreedFox.App"
+              xmlns:views="using:GreedFox.Views"
+             xmlns:vm="using:GreedFox.ViewModels"
+             xmlns:local="using:GreedFox"
+             RequestedThemeVariant="Default">
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.DataTemplates>
+        <local:ViewLocator />
+        <!--Тут писать DataTemplate DataType="{x:Type vm:ViewModel и ниже <views:ViewName>}"-->
+        <DataTemplate DataType="{x:Type vm:StartViewModel}">
+            <views:StartView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SignUpViewModel}">
+            <views:SignUpView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PrimaryViewModel}">
+            <views:PrimaryView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AboutGameViewModel}">
+            <views:AboutGameView/>
+        </DataTemplate>
+
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <FluentTheme />
+    </Application.Styles>
+</Application>
