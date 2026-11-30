@@ -43,4 +43,9 @@ public partial class MainViewModel : ViewModelBase
     {
         CurrentContentPage = new RoomListViewModel(this);
     }
+
+    public async Task InsertToRoom(RoomDTO selectedRoom)
+    {
+        CurrentContentPage = new SelectedRoomViewModel(this, selectedRoom); 
+    }
 }

@@ -28,6 +28,9 @@
         <DataTemplate DataType="{x:Type vm:RoomListViewModel}">
             <views:RoomListView/>
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SelectedRoomViewModel}">
+            <views:SelectedRoomView/>
+        </DataTemplate>
 
     </Application.DataTemplates>
 

@@ -60,12 +60,8 @@ public partial class RoomListViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    public async Task OpenOptionsMenu(GameUI selectedGame)
+    public async Task InsertToRoom()
     {
-        PlayGameView win = new PlayGameView()
-        {
-            DataContext = new PlayGameViewModel(_mainWindowModel, selectedGame)
-        };
-        win.Show();
+
     }
 }

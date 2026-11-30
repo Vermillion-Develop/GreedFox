@@ -105,5 +105,42 @@ namespace GreedFoxBackground.Controllers
                 return BadRequest();
             }
         }
+        [HttpGet("getUsers")]
+        public async Task<ActionResult<IEnumerable<UserDTO>>> GetAllUsers()
+        {
+            try
+            {
+                var usersList = await (from u in _context.Users
+                                       join
+                                       r in _context.Roles on u.RoleId equals r.Id
+                                       join
+                                       s in _context.StatusesUsers on u.StatusUserId equals s.Id
+                                       join
+                                       a in _context.AdultRates on u.AdultRateId equals a.Id
+                                       select new UserDTO()
+                                       {
+                                           Id = u.Id,
+                                           Name = u.Name,
+                                           SecondName = u.SecondName,
+                                           Patronymic = u.Patronymic,
+
+                                           RoleId = u.RoleId,
+                                           DateBirth = u.DateBirth,
+                                           DatalogsId = u.DatalogsId,
+                                           DateRegistration = u.DateRegistration,
+                                           StatusUserId = u.StatusUserId,
+                                           AdultRateId = u.AdultRateId,
+                                           RoleName = r.Name,
+                                           StatusUserName = s.Name,
+                                           AdultRateName = a.Name,
+
+                                       }).ToListAsync();
+                return usersList;
+            }
+            catch(Exception ex)
+            {
+                return BadRequest(ex);
+            }
+        }
     }
 }

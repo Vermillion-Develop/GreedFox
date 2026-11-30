@@ -160,25 +160,39 @@ namespace GreedFoxBackground.Controllers
                                   g in _context.Games on r.GameId equals g.Id
                                   select new RoomDTO()
                                   {
-                                    Id = r.Id,
-                                    Name = r.Name,
-                                    Description = r.Description,
-                                    StatusRoomId = r.StatusRoomId,
-                                    Minplayers = r.Minplayers,
-                                    Maxplayers = r.Maxplayers,
-                                    GameId = r.GameId,
-                                    Currentusers = r.Currentusers,
-                                    AdultDateId = r.AdultDateId,
+                                      Id = r.Id,
+                                      Name = r.Name,
+                                      Description = r.Description,
+                                      StatusRoomId = r.StatusRoomId,
+                                      Minplayers = r.Minplayers,
+                                      Maxplayers = r.Maxplayers,
+                                      GameId = r.GameId,
+                                      Currentusers = r.Currentusers,
+                                      AdultDateId = r.AdultDateId,
 
-                                    GameName = g.Name,
-                                    StatusRoomName = s.Name,
-                                    AdultDateName = a.Name
+                                      GameName = g.Name,
+                                      StatusRoomName = s.Name,
+                                      AdultDateName = a.Name
                                   }).ToListAsync();
                 return Ok(list);
             }
             catch (Exception ex)
             {
-                return BadRequest(new { message = "Не удалось получить список комнат"});
+                return BadRequest(new { message = "Не удалось получить список комнат" });
+            }
+        }
+
+        [HttpGet("getUsers")]
+        public async Task<ActionResult<IEnumerable<PlayerInRoom>>> GetPlayersInRoom([FromQuery] int roomId)
+        {
+            try
+            {
+                var list = await _context.Players.Where(x => x.RoomId == roomId).ToListAsync();
+                return list;
+            }
+            catch (Exception ex)
+            {
+                return BadRequest();
             }
         }
     }

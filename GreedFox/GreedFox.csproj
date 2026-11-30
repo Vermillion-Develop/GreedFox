@@ -39,6 +39,9 @@
     <Compile Update="Views\AboutGameView.axaml.cs">
       <DependentUpon>AboutGameView.axaml</DependentUpon>
     </Compile>
+    <Compile Update="Views\SelectedRoomView.axaml.cs">
+      <DependentUpon>SelectedRoomView.axaml</DependentUpon>
+    </Compile>
     <Compile Update="Views\RoomListView.axaml.cs">
       <DependentUpon>RoomListView.axaml</DependentUpon>
     </Compile>

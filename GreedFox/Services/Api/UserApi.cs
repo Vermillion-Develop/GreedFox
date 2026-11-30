@@ -64,6 +64,21 @@ public class UserApi : IUserApi
         {
             return null;
         }
-
+    }
+    public async Task<List<UserDTO>> GetAllUsersAsync()
+    {
+        try
+        {
+            var response = await _httpClient.GetFromJsonAsync<List<UserDTO>>("api/User/getUsers");
+            if(response == null)
+            {
+                return new List<UserDTO>();
+            }
+            return response;
+        }
+        catch (Exception ex)
+        {
+            return new List<UserDTO>();
+        }
     }
 }

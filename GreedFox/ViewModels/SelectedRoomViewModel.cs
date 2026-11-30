@@ -1,0 +1,94 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading.Tasks;
+using Avalonia;
+using Avalonia.Controls;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using GreedFox.Services;
+using GreedFox.Services.Api;
+using GreedFox.Services.HelpHashMethods;
+using GreedFox.Services.Interfaces;
+using GreedFox.Views;
+using GreedFoxShared.SharedModels;
+using MsBox.Avalonia;
+using MsBox.Avalonia.Enums;
+
+namespace GreedFox.ViewModels;
+
+public partial class SelectedRoomViewModel : ViewModelBase
+{
+    private readonly MainViewModel _mainWindowModel;
+    public ObservableCollection<PlayerInRoom> GettedUserList { get; } = new ObservableCollection<PlayerInRoom>();
+    public ObservableCollection<UserDTO> GettedUsers { get; } = new ObservableCollection<UserDTO>();
+    public ObservableCollection<UserDTO> FiltredUsers { get; } = new ObservableCollection<UserDTO>();
+    private RoomDTO _selectedRoom;
+    private IGameApi _gameApi;
+    private IUserApi _userApi;
+
+    public SelectedRoomViewModel(MainViewModel mainViewModel, RoomDTO selectedRoom)
+    {
+        _mainWindowModel = mainViewModel;
+        _gameApi = new GameApi();
+        _userApi = new UserApi();
+        _selectedRoom = selectedRoom;
+        _ = GetAllUsersAsync();
+    }
+
+    private async Task GetPlayersInRoomAsync()
+    {
+        var result = await _gameApi.GetPlayersInRoomAsync(_selectedRoom.Id);
+        FiltredUsers.Clear();
+        GettedUserList.Clear();
+        foreach (var player in result) 
+        {
+            GettedUserList.Add(player);
+        }
+        foreach(var item in GettedUserList)
+        {
+            var player = GettedUsers.FirstOrDefault(x => x.Id == item.UserId);
+            if(player != null)
+            {
+                FiltredUsers.Add(player);
+            }
+        }
+    }
+
+    private async Task GetAllUsersAsync()
+    {
+        var result = await _userApi.GetAllUsersAsync();
+        GettedUsers.Clear();
+        foreach (var user in result)
+        {
+            GettedUsers.Add(user);
+        }
+        await GetPlayersInRoomAsync();
+    }
+
+
+    [RelayCommand]
+    public async Task OpenShopAsync()
+    {
+        await _mainWindowModel.GoToPrimary();
+    }
+
+    [RelayCommand]
+    public async Task QuitAsync()
+    {
+        LoginedUser.CurrentUser = null;
+        await _mainWindowModel.GoToStart();
+    }
+    [RelayCommand]
+    public async Task OpenLibraryAsync()
+    {
+        await _mainWindowModel.GoToLibrary();
+    }
+
+    [RelayCommand]
+    public async Task InsertToRoom()
+    {
+
+    }
+}

@@ -111,5 +111,22 @@ public class GameApi : IGameApi
             return new List<RoomDTO>();
         }
     }
+
+    public async Task<List<PlayerInRoom>> GetPlayersInRoomAsync(int roomId)
+    {
+        try
+        {
+            var response = await _httpClient.GetFromJsonAsync<List<PlayerInRoom>>($"api/Game/getPlayers?roomId={roomId}");
+            if(response == null)
+            {
+                return new List<PlayerInRoom>();
+            }
+            return response;
+        }
+        catch(Exception ex)
+        {
+            return new List<PlayerInRoom>();
+        }
+    }
 }
 
