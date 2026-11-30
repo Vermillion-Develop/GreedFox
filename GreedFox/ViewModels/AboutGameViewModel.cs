@@ -86,8 +86,13 @@ public partial class AboutGameViewModel : ViewModelBase
     private async Task BuyTheGameAsync()
     {
         DateTime? utcDate = null;
-        if (IsArenda && SelectedDate != null)
+        if (IsArenda)
         {
+            if(SelectedDate == null)
+            {
+                Error = "Выберите дату аренды!";
+                return;
+            }
            utcDate = SelectedDate.Value.UtcDateTime;
         }
         var result = await _gameApi.BuyGameAsync(LoginedUser.CurrentUser.Id, SelectedGame.Id, true, SelectedGame.GameCategoryId, utcDate);
@@ -109,7 +114,11 @@ public partial class AboutGameViewModel : ViewModelBase
                ).ShowAsync();
         await _mainWindowModel.GoToPrimary();
     }
-
+    [RelayCommand]
+    public async Task OpenLibraryAsync()
+    {
+        await _mainWindowModel.GoToLibrary();
+    }
 
 
 }

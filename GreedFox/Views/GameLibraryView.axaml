@@ -34,7 +34,7 @@
                     <Button Background="#242424" HorizontalAlignment="Stretch" Content="Заявки на турниры"/>
                     <Button Command="{Binding OpenShopCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Магазин игр"/>
                     <Button Background="#242424" HorizontalAlignment="Stretch" Content="Комнаты"/>
-                    <Button Background="#242424" HorizontalAlignment="Stretch" Content="Библиотека"/>
+                    <Button Command="{Binding OpenLibraryCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Библиотека"/>
                     <Button Command="{Binding QuitCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Выход"/>
                 </ComboBox.Items>
                 <ComboBox.Styles>
@@ -65,7 +65,7 @@
                         <Grid Margin="5" Cursor="hand">
                             <Border BorderThickness="2" BorderBrush="#E85201" CornerRadius="5">
                                 <Grid VerticalAlignment="Center" HorizontalAlignment="Center" Width="220" Height="220">
-                                    <Button Command="{Binding $parent[ListBox].DataContext.OpenAboutGamePageCommand}" CommandParameter="{Binding}" HorizontalAlignment="Stretch" ZIndex="5" Background="Transparent" VerticalAlignment="Stretch">
+                                    <Button HorizontalAlignment="Stretch" ZIndex="5" Background="Transparent" VerticalAlignment="Stretch">
                                     <Button.Styles>
                                         <Style Selector=":pointerover /template/ ContentPresenter">
                                             <Setter Property="Background" Value="transparent"/>

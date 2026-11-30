@@ -34,7 +34,7 @@
                     <Button HorizontalAlignment="Stretch" Content="Заявки на турниры"/>
                     <Button Command="{Binding OpenShopCommand}" HorizontalAlignment="Stretch" Content="Магазин игр"/>
                     <Button HorizontalAlignment="Stretch" Content="Комнаты"/>
-                    <Button HorizontalAlignment="Stretch" Content="Библиотека"/>
+                    <Button Command="{Binding OpenLibraryCommand}" HorizontalAlignment="Stretch" Content="Библиотека"/>
                     <Button Command="{Binding QuitCommand}" HorizontalAlignment="Stretch" Content="Выход"/>
                 </ComboBox.Items>
                 <ComboBox.Styles>

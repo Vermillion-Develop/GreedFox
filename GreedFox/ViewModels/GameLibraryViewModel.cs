@@ -87,4 +87,9 @@ public partial class GameLibraryViewModel : ViewModelBase
         LoginedUser.CurrentUser = null;
         await _mainWindowModel.GoToStart();
     }
+    [RelayCommand]
+    public async Task OpenLibraryAsync()
+    {
+        await _mainWindowModel.GoToLibrary();
+    }
 }
