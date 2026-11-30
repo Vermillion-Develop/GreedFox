@@ -79,5 +79,20 @@ public class GameApi : IGameApi
             return new ApiResult { IsSuccess = false, ErrorMessage = ex.Message };
         }
     }
-
+    public async Task<List<ListGamesDTO>> GetUserGamesAsync(int userId)
+    {
+        try
+        {
+            var response = await _httpClient.GetFromJsonAsync<List<ListGamesDTO>>($"api/Game/getLibrary?userId={userId}");
+            if(response == null)
+            {
+                return new List<ListGamesDTO>();
+            }
+            return response;
+        }
+        catch (Exception ex) 
+        {
+            return new List<ListGamesDTO>();
+        }
+    }
 }

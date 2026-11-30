@@ -73,6 +73,7 @@ public partial class SignUpViewModel : ViewModelBase
         if(DateTime.Now.Year - birth.Year < 6)
         {
             FoxVisible = false;
+            Error = "Минимальный возвраст 6 лет";
             return;
         }
         else if(DateTime.Now.Year - birth.Year < 13)
@@ -109,6 +110,7 @@ public partial class SignUpViewModel : ViewModelBase
                MsBox.Avalonia.Enums.Icon.Error
            ).ShowAsync();
             FoxVisible = false;
+            return;
         }
     }
 }

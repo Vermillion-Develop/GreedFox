@@ -1,7 +1,8 @@
-using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using GreedFox.Views;
 using GreedFoxShared.SharedModels;
+using System.Collections.ObjectModel;
+using System.Threading.Tasks;
 
 namespace GreedFox.ViewModels;
 
@@ -33,5 +34,9 @@ public partial class MainViewModel : ViewModelBase
     public async Task GoToAboutGame(GameUI selectedGame)
     {
         CurrentContentPage = new AboutGameViewModel(this, selectedGame);
+    }
+    public async Task GoToLibrary()
+    {
+        CurrentContentPage = new GameLibraryViewModel(this);
     }
 }

@@ -51,8 +51,6 @@ public partial class PrimaryViewModel : ViewModelBase
                 AdultRateName = item.AdultRateName
             });
         }
-
-        
     }
     [RelayCommand]
     public async Task OpenAboutGamePageAsync(GameUI selected)
@@ -71,5 +69,11 @@ public partial class PrimaryViewModel : ViewModelBase
     {
         LoginedUser.CurrentUser = null;
         await _mainWindowModel.GoToStart();
+    }
+
+    [RelayCommand]
+    public async Task OpenLibraryAsync()
+    {
+        await _mainWindowModel.GoToLibrary();
     }
 }

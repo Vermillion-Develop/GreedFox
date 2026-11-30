@@ -6,7 +6,7 @@ namespace GreedFoxShared.SharedModels;
 
 public class GameUI
 {
-    public int Id { get; set; }
+    public int? Id { get; set; }
     public string? Name { get; set; }
     public decimal? Cost { get; set; }
     public int? GameCategoryId { get; set; }

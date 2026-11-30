@@ -22,6 +22,9 @@
         <DataTemplate DataType="{x:Type vm:AboutGameViewModel}">
             <views:AboutGameView/>
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:GameLibraryViewModel}">
+            <views:GameLibraryView/>
+        </DataTemplate>
 
     </Application.DataTemplates>
 

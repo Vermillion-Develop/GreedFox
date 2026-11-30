@@ -74,18 +74,18 @@ namespace GreedFoxBackground.Controllers
         }
 
         [HttpPost("buyGame")]
-        public async Task <IActionResult> BuyGame([FromBody] BuyGameRequestDTO request)
+        public async Task<IActionResult> BuyGame([FromBody] BuyGameRequestDTO request)
         {
             using var transaction = await _context.Database.BeginTransactionAsync();
             try
             {
                 var userHaveGame = await _context.ListGames.Where(x => x.GameId == request.GameId && x.UserId == request.UserId).FirstOrDefaultAsync();
-                if (userHaveGame != null) 
+                if (userHaveGame != null)
                 {
-                    return BadRequest(new {message = "Игра уже имеется на этом аккаунте."});
+                    return BadRequest(new { message = "Игра уже имеется на этом аккаунте." });
                 }
 
-                var newGameInLib = new ListGames() 
+                var newGameInLib = new ListGames()
                 {
                     GameId = request.GameId,
                     UserId = request.UserId,
@@ -94,21 +94,56 @@ namespace GreedFoxBackground.Controllers
                     DateActivated = DateTime.UtcNow,
                     DateExpired = request.DateExpired
                 };
-                if(newGameInLib == null)
+                if (newGameInLib == null)
                 {
                     return BadRequest(new { message = "При обработке покупки произошла ошибка" });
                 }
                 await _context.ListGames.AddAsync(newGameInLib);
                 await _context.SaveChangesAsync();
                 await transaction.CommitAsync();
-                return StatusCode(200, new {message = "Игра успешно добавлена в вашу библиотеку."});
+                return StatusCode(200, new { message = "Игра успешно добавлена в вашу библиотеку." });
             }
             catch
             {
                 await transaction.RollbackAsync();
-                return BadRequest(new {message = "При обработке покупки произошла ошибка"});
+                return BadRequest(new { message = "При обработке покупки произошла ошибка" });
             }
         }
 
+        [HttpGet("getLibrary")]
+        public async Task<ActionResult<IEnumerable<ListGamesDTO>>> GetUserGames([FromQuery] int userId)
+        {
+            try
+            {
+                var gameList = await (from l in _context.ListGames
+                                      join
+                                      g in _context.Games on l.GameId equals g.Id
+                                      join
+                                      u in _context.Users on l.UserId equals u.Id
+                                      join
+                                      b in _context.Licensions on l.LicensionId equals b.Id
+                                      where l.UserId == userId
+                                      select new ListGamesDTO()
+                                      {
+                                          Id = l.Id,
+                                          UserId = l.UserId,
+                                          GameId = l.GameId,
+                                          Status = l.Status,
+                                          LicensionId = l.LicensionId,
+                                          DateActivated = l.DateActivated,
+                                          DateExpired = l.DateExpired,
+
+                                          LicensionName = b.Name,
+                                          UserName = u.Name,
+                                          GameName = g.Name
+                                      }).ToListAsync();
+                return Ok(gameList);
+            }
+
+            catch (Exception ex)
+            {
+                return BadRequest(new {message = "Ошибка получения игр на аккаунте"});
+            }
+        }
     }
 }
