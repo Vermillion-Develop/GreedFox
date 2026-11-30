@@ -155,7 +155,7 @@ namespace GreedFoxBackground.Controllers
                                   join
                                   a in _context.AdultRates on r.AdultDateId equals a.Id
                                   join
-                                  s in _context.StatusesUsers on r.StatusRoomId equals s.Id
+                                  s in _context.StatusesRoom on r.StatusRoomId equals s.Id
                                   join
                                   g in _context.Games on r.GameId equals g.Id
                                   select new RoomDTO()

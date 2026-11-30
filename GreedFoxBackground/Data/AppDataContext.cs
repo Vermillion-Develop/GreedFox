@@ -15,6 +15,7 @@ public class AppDataContext : DbContext
     public DbSet<User> Users {get; set;}
     public DbSet<AdultRate> AdultRates {get; set;}
     public DbSet<StatusUser> StatusesUsers {get; set;}
+    public DbSet<StatusRoom> StatusesRoom {get; set;}
     public DbSet<Game> Games {get; set;}
     public DbSet<GameTheme> GameThemes {get; set;}
     public DbSet<GameCategory> GameCategories {get; set;}
@@ -39,5 +40,6 @@ public class AppDataContext : DbContext
         modelBuilder.Entity<ListGames>().ToTable("list_games");
         modelBuilder.Entity<Licension>().ToTable("licensions");
         modelBuilder.Entity<Room>().ToTable("room");
+        modelBuilder.Entity<StatusRoom>().ToTable("status_room");
     }   
 }

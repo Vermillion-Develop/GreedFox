@@ -65,8 +65,27 @@
                         <Grid Margin="5" Cursor="hand">
                             <Border BorderThickness="2" BorderBrush="#E85201" CornerRadius="5">
                                 <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
-                                   <WrapPanel>
-                                       <TextBlock Text="{Binding GameName}"/>
+                                   <WrapPanel Orientation="Horizontal">
+                                       <TextBlock Margin="0,0,15,0">
+                                            <Run Text="Игра:"/>
+                                            <Run Text="{Binding GameName}"/>
+                                       </TextBlock>
+                                       <TextBlock Margin="0,0,15,0">
+                                            <Run Text="Минимальное количество игроков:"/>
+                                            <Run Text="{Binding Minplayers}"/>
+                                       </TextBlock>
+                                       <TextBlock Margin="0,0,15,0">
+                                            <Run Text="Максимальное количество игроков:"/>
+                                            <Run Text="{Binding Maxplayers}"/>
+                                       </TextBlock>
+                                       <TextBlock Margin="0,0,15,0">
+                                            <Run Text="Текущее количество игроков:"/>
+                                            <Run Text="{Binding Currentusers}"/>
+                                       </TextBlock>
+                                       <TextBlock Margin="0,0,15,0">
+                                            <Run Text="Тип комнаты:"/>
+                                            <Run Text="{Binding StatusRoomName}"/>
+                                       </TextBlock>
                                    </WrapPanel>
                                 </Grid>
                             </Border>
