@@ -197,20 +197,20 @@ namespace GreedFoxBackground.Controllers
         }
 
         [HttpPost("insertRoom")]
-        public async Task<IActionResult> InsertIntoRoom(int userId, int roomId)
+        public async Task<IActionResult> InsertIntoRoom([FromBody] PlayerInRoom request)
         {
             using var transaction = await _context.Database.BeginTransactionAsync();
             try
             {
-                var existUser = await _context.Players.Where(x => x.UserId == userId).FirstOrDefaultAsync();
+                var existUser = await _context.Players.Where(x => x.UserId == request.UserId).FirstOrDefaultAsync();
                 if(existUser != null)
                 {
                     return BadRequest(new { message = "Вы уже состоите в этой комнате" });
                 }
                 var newPlay = new PlayerInRoom()
                 {
-                    UserId = userId,
-                    RoomId = roomId,
+                    UserId = request.UserId,
+                    RoomId = request.RoomId,
                     Status = true
                 };
                 await _context.Players.AddAsync(newPlay);
