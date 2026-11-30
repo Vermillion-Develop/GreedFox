@@ -195,5 +195,34 @@ namespace GreedFoxBackground.Controllers
                 return BadRequest();
             }
         }
+
+        [HttpPost("insertRoom")]
+        public async Task<IActionResult> InsertIntoRoom(int userId, int roomId)
+        {
+            using var transaction = await _context.Database.BeginTransactionAsync();
+            try
+            {
+                var existUser = await _context.Players.Where(x => x.UserId == userId).FirstOrDefaultAsync();
+                if(existUser != null)
+                {
+                    return BadRequest(new { message = "Вы уже состоите в этой комнате" });
+                }
+                var newPlay = new PlayerInRoom()
+                {
+                    UserId = userId,
+                    RoomId = roomId,
+                    Status = true
+                };
+                await _context.Players.AddAsync(newPlay);
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+                return StatusCode(200);
+            }
+            catch(Exception ex)
+            {
+                await transaction.RollbackAsync();
+                return BadRequest(new {message = "Произошла ошибка при попытке присоединиться"});
+            }
+        }
     }
 }

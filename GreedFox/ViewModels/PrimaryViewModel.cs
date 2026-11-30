@@ -76,4 +76,10 @@ public partial class PrimaryViewModel : ViewModelBase
     {
         await _mainWindowModel.GoToLibrary();
     }
+
+    [RelayCommand]
+    public async Task OpenRoomsList()
+    {
+        await _mainWindowModel.GoToRoom();
+    }
 }

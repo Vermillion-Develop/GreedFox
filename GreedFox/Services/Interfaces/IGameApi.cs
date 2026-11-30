@@ -14,4 +14,5 @@ public interface IGameApi
     Task<List<ListGamesDTO>> GetUserGamesAsync(int userId);
     Task<List<PlayerInRoom>> GetPlayersInRoomAsync(int roomId);
     Task<List<RoomDTO>> GetRoomsAsync();
+    Task<ApiResult> InsertIntoRoomAsync(int user, int room);
 }

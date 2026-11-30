@@ -24,6 +24,8 @@ public partial class SelectedRoomViewModel : ViewModelBase
     public ObservableCollection<PlayerInRoom> GettedUserList { get; } = new ObservableCollection<PlayerInRoom>();
     public ObservableCollection<UserDTO> GettedUsers { get; } = new ObservableCollection<UserDTO>();
     public ObservableCollection<UserDTO> FiltredUsers { get; } = new ObservableCollection<UserDTO>();
+
+    [ObservableProperty]
     private RoomDTO _selectedRoom;
     private IGameApi _gameApi;
     private IUserApi _userApi;
@@ -67,6 +69,21 @@ public partial class SelectedRoomViewModel : ViewModelBase
         await GetPlayersInRoomAsync();
     }
 
+    [RelayCommand]
+    public async Task InsertToRoomAsync()
+    {
+        var result = await _gameApi.InsertIntoRoomAsync(LoginedUser.CurrentUser.Id, SelectedRoom.Id);
+        if (result.IsSuccess)
+        {
+            var box = MessageBoxManager.GetMessageBoxStandard("Успех", result.ErrorMessage, ButtonEnum.Ok, Icon.Plus).ShowAsync();
+            await GetPlayersInRoomAsync();
+            return;
+        }
+        var box1 = MessageBoxManager.GetMessageBoxStandard("Ошибка", result.ErrorMessage, ButtonEnum.Ok, Icon.Error).ShowAsync();
+        return;
+
+    }
+
 
     [RelayCommand]
     public async Task OpenShopAsync()
@@ -84,11 +101,5 @@ public partial class SelectedRoomViewModel : ViewModelBase
     public async Task OpenLibraryAsync()
     {
         await _mainWindowModel.GoToLibrary();
-    }
-
-    [RelayCommand]
-    public async Task InsertToRoom()
-    {
-
     }
 }

@@ -15,7 +15,6 @@ public class GameUI
     public int? AdultRateId { get; set; }
     public byte[]? Photo { get; set; }
     public Bitmap? DehashedPhoto { get; set; }
-
     public string? GameCategoryName { get; set; }
     public string? GameThemeName { get; set; }
     public string? AdultRateName { get; set; }

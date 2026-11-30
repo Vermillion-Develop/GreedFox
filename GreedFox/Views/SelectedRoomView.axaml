@@ -49,17 +49,29 @@
             </ComboBox>
         </Grid>
         <Grid Grid.Row="1" ColumnDefinitions="50*,50*" Background="#242424">
-            <WrapPanel Orientation="Horizontal" Background="red">
-                <ListBox ItemsSource="{Binding FiltredUsers}">
+            <TextBlock Text="Игроки" Foreground="White" HorizontalAlignment="Center"/>
+            <WrapPanel Margin="0,15,0,0" Grid.Column="0" Orientation="Horizontal">
+                <ListBox ItemsSource="{Binding FiltredUsers}" Background="Transparent">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <WrapPanel Orientation="Horizontal"> 
-                                <TextBlock Text="{Binding Name}"/>
+                                <TextBlock Foreground="White" Margin="0,0,15,0" Text="{Binding Name}"/>
+                                <TextBlock Foreground="White" Margin="0,0,15,0" Text="{Binding SecondName}"/>
+                                <TextBlock Foreground="White" Margin="0,0,15,0" Text="{Binding AdultRateName}"/>
+                                <TextBlock Foreground="White" Margin="0,0,15,0" Text="{Binding StatusUserName}"/>
                             </WrapPanel>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
             </WrapPanel>
+            <WrapPanel Grid.Column="1">
+                <TextBlock>
+                    <Run Foreground="White" Text="Описание:"/>
+                    <Run Foreground="White" Text="{Binding SelectedRoom.Description}"/>
+                </TextBlock>
+            </WrapPanel>
+            <Button Command="{Binding InsertToRoomCommand}" Grid.Column="1" Content="Присоединиться" HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"/>
         </Grid>
         <Grid Grid.Row="2" Background="#242424">
 

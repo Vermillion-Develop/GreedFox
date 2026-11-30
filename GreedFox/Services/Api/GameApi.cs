@@ -116,16 +116,36 @@ public class GameApi : IGameApi
     {
         try
         {
-            var response = await _httpClient.GetFromJsonAsync<List<PlayerInRoom>>($"api/Game/getPlayers?roomId={roomId}");
+            var response = await _httpClient.GetFromJsonAsync<List<PlayerInRoom>>($"api/Game/getUsers?roomId={roomId}");
             if(response == null)
             {
+
                 return new List<PlayerInRoom>();
+
             }
             return response;
         }
         catch(Exception ex)
-        {
+        { 
             return new List<PlayerInRoom>();
+        }
+    }
+
+    public async Task<ApiResult> InsertIntoRoomAsync(int user, int room)
+    {
+        try
+        {
+            PlayerInRoom request = new PlayerInRoom() { RoomId = room , UserId = user};
+            var response = await _httpClient.PostAsJsonAsync("api/Game/insertRoom",request);
+            if (response.IsSuccessStatusCode)
+            {
+                return new ApiResult() {IsSuccess = true, ErrorMessage = await response.Content.ReadAsStringAsync() };
+            }
+            return new ApiResult() { IsSuccess = false, ErrorMessage = await response.Content.ReadAsStringAsync() };
+        }
+        catch (Exception ex)
+        {
+            return new ApiResult() { IsSuccess = false, ErrorMessage = ex.Message };
         }
     }
 }

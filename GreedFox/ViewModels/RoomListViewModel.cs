@@ -60,8 +60,8 @@ public partial class RoomListViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    public async Task InsertToRoom()
+    public async Task InsertToRoom(RoomDTO selectedRoom)
     {
-
+        await _mainWindowModel.InsertToRoom(selectedRoom);
     }
 }
