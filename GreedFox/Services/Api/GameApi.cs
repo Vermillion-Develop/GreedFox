@@ -76,7 +76,7 @@ public class GameApi : IGameApi
         }
         catch(Exception ex)
         {
-            return new ApiResult { IsSuccess = true, ErrorMessage = ex.Message };
+            return new ApiResult { IsSuccess = false, ErrorMessage = ex.Message };
         }
     }
 

@@ -89,20 +89,25 @@ public partial class SignUpViewModel : ViewModelBase
         }
         
         var response = await _userApi.GetSignUpAsync(Name,SecondName,Patronymic,birth, Login, Password, adult);
-        if (response)
+        if (response.IsSuccess)
         {
+            var box = MessageBoxManager.GetMessageBoxStandard(
+               "Успех",
+               response.ErrorMessage,
+               MsBox.Avalonia.Enums.ButtonEnum.Ok,
+               MsBox.Avalonia.Enums.Icon.Plus
+           ).ShowAsync();
             FoxVisible = false;
             _mainWindowModel.GoToStart();
         }
         else
         {
             var box = MessageBoxManager.GetMessageBoxStandard(
-                "Ошибка",
-                "Произошла некая ошибка",
-                MsBox.Avalonia.Enums.ButtonEnum.Ok,
-                MsBox.Avalonia.Enums.Icon.Error
-            );
-            box.ShowAsync();
+               "Ошибка",
+               response.ErrorMessage,
+               MsBox.Avalonia.Enums.ButtonEnum.Ok,
+               MsBox.Avalonia.Enums.Icon.Error
+           ).ShowAsync();
             FoxVisible = false;
         }
     }

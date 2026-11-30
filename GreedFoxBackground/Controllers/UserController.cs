@@ -26,7 +26,7 @@ namespace GreedFoxBackground.Controllers
                 var existedUser = await _context.UserDatalogs.Where(x => x.Login == request.Login).FirstOrDefaultAsync();
                 if(existedUser != null)
                 {
-                    return BadRequest();
+                    return BadRequest(new {message = "Пользователь с таким логином уже существует!"});
                 }
                 var datalog = new Datalogs()
                 {
@@ -52,12 +52,12 @@ namespace GreedFoxBackground.Controllers
                 await _context.SaveChangesAsync();
 
                 await transaction.CommitAsync();
-                return StatusCode(200);
+                return StatusCode(200, new { message = "Успешная регистрация" });
             }
             catch
             {
                 await transaction.RollbackAsync();
-                return BadRequest();
+                return BadRequest(new {message = "Ошибка при регистрации"});
             }
         }
 

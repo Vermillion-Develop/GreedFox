@@ -5,6 +5,7 @@ using System.Net.Http.Json;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using GreedFox.Services.Interfaces;
+using GreedFoxShared.ModelsDTO;
 using GreedFoxShared.RequestsDTO;
 using GreedFoxShared.SharedModels;
 using MsBox.Avalonia;
@@ -20,7 +21,7 @@ public class UserApi : IUserApi
         _httpClient = new HttpClient { BaseAddress = new Uri("http://100.65.4.111:5000") };
     }
 
-    public async Task<bool> GetSignUpAsync(string name, string secondname, string patronymic, DateTime? datebirth, string login, string password, int adultid)
+    public async Task<ApiResult> GetSignUpAsync(string name, string secondname, string patronymic, DateTime? datebirth, string login, string password, int adultid)
     {
         try
         {
@@ -37,13 +38,13 @@ public class UserApi : IUserApi
             var response = await _httpClient.PostAsJsonAsync("api/User/signUp", request);
             if (response.IsSuccessStatusCode)
             {
-                return true;
+                return new ApiResult { IsSuccess = true, ErrorMessage = await response.Content.ReadAsStringAsync() };
             }
-            return false;
+            return new ApiResult { IsSuccess = false, ErrorMessage = await response.Content.ReadAsStringAsync() };
         }
-        catch
+        catch(Exception ex)
         {
-            return false;
+            return new ApiResult { IsSuccess = false, ErrorMessage = ex.Message };
         }
     }
 
