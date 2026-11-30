@@ -63,6 +63,7 @@
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <Grid Margin="5" Cursor="hand">
+                            <Button Background="Transparent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
                             <Border BorderThickness="2" BorderBrush="#E85201" CornerRadius="5">
                                 <Grid VerticalAlignment="Center" HorizontalAlignment="Center" Width="220" Height="220">
                                     <Button Command="{Binding $parent[ListBox].DataContext.OpenAboutGamePageCommand}" CommandParameter="{Binding}" HorizontalAlignment="Stretch" ZIndex="5" Background="Transparent" VerticalAlignment="Stretch">

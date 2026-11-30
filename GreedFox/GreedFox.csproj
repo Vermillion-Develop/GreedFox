@@ -42,5 +42,8 @@
     <Compile Update="Views\GameLibraryView.axaml.cs">
       <DependentUpon>GameLibraryView.axaml</DependentUpon>
     </Compile>
+    <Compile Update="Views\PlayGameView.axaml.cs">
+      <DependentUpon>PlayGameView.axaml</DependentUpon>
+    </Compile>
   </ItemGroup>
 </Project>
