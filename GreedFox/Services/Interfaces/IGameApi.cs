@@ -12,4 +12,5 @@ public interface IGameApi
     Task<List<GenresInGameDTO?>> GetGenresAsync(int gameId);
     Task<ApiResult> BuyGameAsync(int? userId, int? gameId, bool? status, int? licensionId, DateTime? dateExpired);
     Task<List<ListGamesDTO>> GetUserGamesAsync(int userId);
+    Task<List<RoomDTO>> GetRoomsAsync();
 }

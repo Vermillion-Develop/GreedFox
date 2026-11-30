@@ -21,8 +21,8 @@
         </Grid.Styles>
         <TextBlock Text="Выберите действие" HorizontalAlignment="Center"/>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-            <Button HorizontalContentAlignment="Center" Content="Создать комнату" Width="150"/>
-            <Button HorizontalContentAlignment="Center" Content="Зайти в комнату" Width="150"/>
+            <Button Command="{Binding GoToCreateRoomCommand}" CommandParameter="{Binding $parent[Window]}" HorizontalContentAlignment="Center" Content="Создать комнату" Width="150"/>
+            <Button Command="{Binding GoToSeeRoomCommand}" CommandParameter="{Binding $parent[Window]}" HorizontalContentAlignment="Center" Content="Найти комнату" Width="150"/>
         </StackPanel>
     </Grid>   
 </Window>

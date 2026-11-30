@@ -95,4 +95,21 @@ public class GameApi : IGameApi
             return new List<ListGamesDTO>();
         }
     }
+    public async Task<List<RoomDTO>> GetRoomsAsync()
+    {
+        try
+        {
+            var response = await _httpClient.GetFromJsonAsync<List<RoomDTO>>("api/Game/getRooms");
+            if(response == null)
+            {
+                return new List<RoomDTO>();
+            }
+            return response;
+        }
+        catch(Exception ex)
+        {
+            return new List<RoomDTO>();
+        }
+    }
 }
+

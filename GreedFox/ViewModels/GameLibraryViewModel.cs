@@ -4,12 +4,14 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
+using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using GreedFox.Services;
 using GreedFox.Services.Api;
 using GreedFox.Services.HelpHashMethods;
 using GreedFox.Services.Interfaces;
+using GreedFox.Views;
 using GreedFoxShared.SharedModels;
 using MsBox.Avalonia;
 using MsBox.Avalonia.Enums;
@@ -91,5 +93,15 @@ public partial class GameLibraryViewModel : ViewModelBase
     public async Task OpenLibraryAsync()
     {
         await _mainWindowModel.GoToLibrary();
+    }
+
+    [RelayCommand]
+    public async Task OpenOptionsMenu(GameUI selectedGame)
+    {
+        PlayGameView win = new PlayGameView()
+        {
+            DataContext = new PlayGameViewModel(_mainWindowModel, selectedGame)
+        };
+        win.Show();
     }
 }

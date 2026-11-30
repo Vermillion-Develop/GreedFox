@@ -39,4 +39,8 @@ public partial class MainViewModel : ViewModelBase
     {
         CurrentContentPage = new GameLibraryViewModel(this);
     }
+    public async Task GoToRoom()
+    {
+        CurrentContentPage = new RoomListViewModel(this);
+    }
 }

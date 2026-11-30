@@ -22,6 +22,7 @@ public class AppDataContext : DbContext
     public DbSet<GenresInGame> GenresInGames {get; set;}
     public DbSet<ListGames> ListGames {get; set;}
     public DbSet<Licension> Licensions {get; set;}
+    public DbSet<Room> Rooms {get; set;}
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -37,5 +38,6 @@ public class AppDataContext : DbContext
         modelBuilder.Entity<GenresInGame>().ToTable("genres_in_game");
         modelBuilder.Entity<ListGames>().ToTable("list_games");
         modelBuilder.Entity<Licension>().ToTable("licensions");
+        modelBuilder.Entity<Licension>().ToTable("room");
     }   
 }

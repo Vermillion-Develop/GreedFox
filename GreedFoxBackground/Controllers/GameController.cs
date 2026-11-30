@@ -142,7 +142,43 @@ namespace GreedFoxBackground.Controllers
 
             catch (Exception ex)
             {
-                return BadRequest(new {message = "Ошибка получения игр на аккаунте"});
+                return BadRequest(new { message = "Ошибка получения игр на аккаунте" });
+            }
+        }
+
+        [HttpGet("getRooms")]
+        public async Task<ActionResult<IEnumerable<RoomDTO>>> GetRooms()
+        {
+            try
+            {
+                var list = await (from r in _context.Rooms
+                                  join
+                                  a in _context.AdultRates on r.AdultDateId equals a.Id
+                                  join
+                                  s in _context.StatusesUsers on r.StatusRoomId equals s.Id
+                                  join
+                                  g in _context.Games on r.GameId equals g.Id
+                                  select new RoomDTO()
+                                  {
+                                    Id = r.Id,
+                                    Name = r.Name,
+                                    Description = r.Description,
+                                    StatusRoomId = r.StatusRoomId,
+                                    Minplayers = r.Minplayers,
+                                    Maxplayers = r.Maxplayers,
+                                    GameId = r.GameId,
+                                    Currentusers = r.Currentusers,
+                                    AdultDateId = r.AdultDateId,
+
+                                    GameName = g.Name,
+                                    StatusRoomName = s.Name,
+                                    AdultDateName = a.Name
+                                  }).ToListAsync();
+                return Ok(list);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { message = "Не удалось получить список комнат"});
             }
         }
     }
