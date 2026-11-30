@@ -33,11 +33,22 @@ public partial class AboutGameViewModel : ViewModelBase
     [ObservableProperty]
     private DateTimeOffset? _selectedDate;
 
+    [ObservableProperty]
+    private bool _isArenda = false;
+
     public AboutGameViewModel(MainViewModel mainViewModel, GameUI selectedGame)
     {
         _mainWindowModel = mainViewModel;
         _gameApi = new GameApi();
         SelectedGame = selectedGame;
+        if(selectedGame.GameCategoryId == 1)
+        {
+            IsArenda = true;
+        }
+        else
+        {
+            IsArenda = false;
+        }
         _ = GetGenresAsync();
     }
 
@@ -74,13 +85,28 @@ public partial class AboutGameViewModel : ViewModelBase
     [RelayCommand]
     private async Task BuyTheGameAsync()
     {
-        DateTime utcDate = SelectedDate.Value.UtcDateTime; 
-        var response = await _gameApi.BuyGameAsync(LoginedUser.CurrentUser.Id, SelectedGame.Id, true, SelectedGame.GameCategoryId, utcDate);
-        if(response == false)
+        DateTime? utcDate = null;
+        if (IsArenda && SelectedDate != null)
         {
-            Error = "Ошибка при покупке";
+           utcDate = SelectedDate.Value.UtcDateTime;
+        }
+        var result = await _gameApi.BuyGameAsync(LoginedUser.CurrentUser.Id, SelectedGame.Id, true, SelectedGame.GameCategoryId, utcDate);
+        if (!result.IsSuccess)
+        {
+            var boxerr = MessageBoxManager.GetMessageBoxStandard
+                ("Ошибка",
+                result.ErrorMessage,
+                ButtonEnum.Ok,
+                Icon.Error
+                ).ShowAsync();
             return;
         }
+        var box = MessageBoxManager.GetMessageBoxStandard
+               ("Успех",
+               result.ErrorMessage,
+               ButtonEnum.Ok,
+               Icon.Plus
+               ).ShowAsync();
         await _mainWindowModel.GoToPrimary();
     }
 

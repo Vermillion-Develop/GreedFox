@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using GreedFox.Services.Interfaces;
+using GreedFoxShared.ModelsDTO;
 using GreedFoxShared.RequestsDTO;
 using GreedFoxShared.SharedModels;
 using MsBox.Avalonia;
@@ -60,17 +61,22 @@ public class GameApi : IGameApi
         }
     }
 
-    public async Task<bool> BuyGameAsync(int? userId, int? gameId, bool? status, int? licensionId, DateTime? dateExpired)
+    public async Task<ApiResult> BuyGameAsync(int? userId, int? gameId, bool? status, int? licensionId, DateTime? dateExpired)
     {
+
         try
         {
             BuyGameRequestDTO request = new BuyGameRequestDTO() {UserId = userId, GameId = gameId, Status = status, LicensionId = licensionId, DateExpired = dateExpired };
             var response = await _httpClient.PostAsJsonAsync("api/Game/buyGame", request);
-            return response.IsSuccessStatusCode;
+            if (response.IsSuccessStatusCode)
+            {
+                return new ApiResult { IsSuccess = true, ErrorMessage = await response.Content.ReadAsStringAsync() };
+            }
+            return new ApiResult { IsSuccess = false, ErrorMessage = await response.Content.ReadAsStringAsync() };
         }
-        catch
+        catch(Exception ex)
         {
-            return false;
+            return new ApiResult { IsSuccess = true, ErrorMessage = ex.Message };
         }
     }
 

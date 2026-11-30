@@ -80,7 +80,8 @@
                     <Run Text="Жанры:"/>
                     <Run Text="{Binding Janres}"/>
                 </TextBlock>
-                <Button Command="{Binding BuyTheGameCommand}" Margin="0,20,0,0" Content="Купить" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                <DatePicker IsEnabled="{Binding IsArenda}" SelectedDate="{Binding SelectedDate}" Margin="0,10,0,0"/>
+                <Button Command="{Binding BuyTheGameCommand}" Margin="0,10,0,0" Content="Купить" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
             </WrapPanel>
         </Grid>
         <Grid Grid.Row="2" Background="#242424">

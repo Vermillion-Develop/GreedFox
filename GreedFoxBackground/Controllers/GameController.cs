@@ -79,6 +79,12 @@ namespace GreedFoxBackground.Controllers
             using var transaction = await _context.Database.BeginTransactionAsync();
             try
             {
+                var userHaveGame = await _context.ListGames.Where(x => x.GameId == request.GameId && x.UserId == request.UserId).FirstOrDefaultAsync();
+                if (userHaveGame != null) 
+                {
+                    return BadRequest(new {message = "Игра уже имеется на этом аккаунте."});
+                }
+
                 var newGameInLib = new ListGames() 
                 {
                     GameId = request.GameId,
@@ -90,17 +96,17 @@ namespace GreedFoxBackground.Controllers
                 };
                 if(newGameInLib == null)
                 {
-                    return BadRequest();
+                    return BadRequest(new { message = "При обработке покупки произошла ошибка" });
                 }
                 await _context.ListGames.AddAsync(newGameInLib);
                 await _context.SaveChangesAsync();
                 await transaction.CommitAsync();
-                return StatusCode(200);
+                return StatusCode(200, new {message = "Игра успешно добавлена в вашу библиотеку."});
             }
             catch
             {
                 await transaction.RollbackAsync();
-                return BadRequest();
+                return BadRequest(new {message = "При обработке покупки произошла ошибка"});
             }
         }
 
