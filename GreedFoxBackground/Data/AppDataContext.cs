@@ -38,6 +38,6 @@ public class AppDataContext : DbContext
         modelBuilder.Entity<GenresInGame>().ToTable("genres_in_game");
         modelBuilder.Entity<ListGames>().ToTable("list_games");
         modelBuilder.Entity<Licension>().ToTable("licensions");
-        modelBuilder.Entity<Licension>().ToTable("room");
+        modelBuilder.Entity<Room>().ToTable("room");
     }   
 }
