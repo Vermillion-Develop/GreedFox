@@ -40,6 +40,8 @@ public partial class SignUpViewModel : ViewModelBase
 
     [ObservableProperty]
     private string? _password;
+    [ObservableProperty]
+    private string? _aprovePassword;
     public SignUpViewModel(MainViewModel mainViewModel)
     {
         _mainWindowModel = mainViewModel;
@@ -87,6 +89,11 @@ public partial class SignUpViewModel : ViewModelBase
         else
         {
             adult = 3;
+        }
+        if(AprovePassword != Password)
+        {
+            Error = "Пароли не совпадают";
+            return;
         }
         
         var response = await _userApi.GetSignUpAsync(Name,SecondName,Patronymic,birth, Login, Password, adult);

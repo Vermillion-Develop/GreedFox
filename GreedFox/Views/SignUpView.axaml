@@ -48,7 +48,7 @@
                                         <TextBlock Text="Пароль" />
                                         <TextBox Text="{Binding Password}" PasswordChar="*"/>
                                         <TextBlock Text="Подвердите пароль" />
-                                        <TextBox PasswordChar="*"/>
+                                        <TextBox Text="{Binding AprovePassword}" PasswordChar="*"/>
                                         <StackPanel Orientation="Horizontal" Margin="0,22,0,0">
                                                 <Button  Margin="0,0,5,0" Command="{Binding SignUpCommand}">
                                                         <StackPanel Orientation="Horizontal">

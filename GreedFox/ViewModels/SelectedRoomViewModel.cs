@@ -26,6 +26,11 @@ public partial class SelectedRoomViewModel : ViewModelBase
     public ObservableCollection<UserDTO> FiltredUsers { get; } = new ObservableCollection<UserDTO>();
 
     [ObservableProperty]
+    private bool _priv;
+    [ObservableProperty]
+    private bool _pub;
+
+    [ObservableProperty]
     private RoomDTO _selectedRoom;
     private IGameApi _gameApi;
     private IUserApi _userApi;
@@ -36,6 +41,12 @@ public partial class SelectedRoomViewModel : ViewModelBase
         _gameApi = new GameApi();
         _userApi = new UserApi();
         _selectedRoom = selectedRoom;
+        if(selectedRoom.StatusRoomName == "Турнир" || selectedRoom.StatusRoomName == "Приватная")
+        {
+            Priv = true;
+            Pub = false;
+        }
+        else { Priv = false; Pub = true; }
         _ = GetAllUsersAsync();
     }
 
@@ -72,15 +83,25 @@ public partial class SelectedRoomViewModel : ViewModelBase
     [RelayCommand]
     public async Task InsertToRoomAsync()
     {
+        if(LoginedUser.CurrentUser.AdultRateId != SelectedRoom.AdultDateId)
+        {
+            var box = MessageBoxManager.GetMessageBoxStandard("Фыр-фыр-фыр","Вы не подходите по возрасту к этой комнате", ButtonEnum.Ok, Icon.Error).ShowAsync();
+            return;
+        }
         var result = await _gameApi.InsertIntoRoomAsync(LoginedUser.CurrentUser.Id, SelectedRoom.Id);
         if (result.IsSuccess)
         {
-            var box = MessageBoxManager.GetMessageBoxStandard("Успех", result.ErrorMessage, ButtonEnum.Ok, Icon.Plus).ShowAsync();
+            var box = MessageBoxManager.GetMessageBoxStandard("Фыр-фыр-фыр", result.ErrorMessage, ButtonEnum.Ok, Icon.Plus).ShowAsync();
             await GetPlayersInRoomAsync();
             return;
         }
-        var box1 = MessageBoxManager.GetMessageBoxStandard("Ошибка", result.ErrorMessage, ButtonEnum.Ok, Icon.Error).ShowAsync();
+        var box1 = MessageBoxManager.GetMessageBoxStandard("Фыр-фыр-фыр", result.ErrorMessage, ButtonEnum.Ok, Icon.Error).ShowAsync();
         return;
+    }
+
+    [RelayCommand]
+    public async Task MakeOrderToRoom()
+    {
 
     }
 

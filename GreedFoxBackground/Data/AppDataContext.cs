@@ -25,6 +25,8 @@ public class AppDataContext : DbContext
     public DbSet<Licension> Licensions {get; set;}
     public DbSet<Room> Rooms {get; set;}
     public DbSet<PlayerInRoom> Players {get; set;}
+    public DbSet<Order> Orders {get; set;}
+    public DbSet<StatusOrder> StatusesOrder {get; set;}
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -43,5 +45,7 @@ public class AppDataContext : DbContext
         modelBuilder.Entity<Room>().ToTable("room");
         modelBuilder.Entity<StatusRoom>().ToTable("status_room");
         modelBuilder.Entity<PlayerInRoom>().ToTable("players_in_room");
+        modelBuilder.Entity<Order>().ToTable("orders");
+        modelBuilder.Entity<StatusOrder>().ToTable("status_order");
     }   
 }

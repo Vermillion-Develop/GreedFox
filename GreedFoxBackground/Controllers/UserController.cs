@@ -142,5 +142,63 @@ namespace GreedFoxBackground.Controllers
                 return BadRequest(ex);
             }
         }
+        [HttpPost("makeOrder")]
+        public async Task<IActionResult> MakeOrderToRoom([FromBody] NewOrderRequestDTO request)
+        {
+            using var transaction = await _context.Database.BeginTransactionAsync();
+            try
+            {
+                var existedOrder = await _context.Orders.Where(x => x.UserId == request.UserId && x.RoomId == request.RoomId).FirstOrDefaultAsync();
+                if (existedOrder != null) 
+                {
+                    return BadRequest(new {message = "Вы уже создали заявку на эту комнату."});
+                }
+                var newOrder = new Order()
+                {
+                    RoomId = request.RoomId,
+                    UserId = request.UserId,
+                    StatusOrderId = 1,
+                    DateMaded = DateTime.Now,
+                    DateChanged = DateTime.Now,
+                    Description = ""
+                };
+                await _context.Orders.AddAsync(newOrder);
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+                return StatusCode(200, new { message = "Заявка создана." });
+            }
+            catch(Exception ex)
+            {
+                await transaction.RollbackAsync();
+                return BadRequest(ex);
+            }
+        }
+
+        [HttpPost("changeStatus")]
+        public async Task<IActionResult> ChangeOrderStatus(ChangeOrderRequestDTO request)
+        {
+            using var transaction = await _context.Database.BeginTransactionAsync();
+            try
+            {
+                var existedOrder = await _context.Orders.Where(x => x.UserId == request.UserId && x.RoomId == request.RoomId).FirstOrDefaultAsync();
+                if (existedOrder == null)
+                {
+                    return BadRequest(new { message = "Заявка не найдена." });
+                }
+
+                existedOrder.DateChanged = DateTime.Now;
+                existedOrder.StatusOrderId = request.StatusId;
+                existedOrder.Description = request.Description;
+
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+                return StatusCode(200, new { message = "Статус изменен" });
+            }
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync();
+                return BadRequest(ex);
+            }
+        }
     }
 }

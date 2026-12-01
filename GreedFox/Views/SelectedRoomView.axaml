@@ -83,8 +83,8 @@
                     <Run Foreground="White" Text="{Binding SelectedRoom.Description}"/>
                 </TextBlock>
             </WrapPanel>
-            <Button Command="{Binding InsertToRoomCommand}" Grid.Column="1" Content="Присоединиться" HorizontalAlignment="Center"
-                    VerticalAlignment="Bottom"/>
+            <Button IsVisible="{Binding Pub}" Command="{Binding InsertToRoomCommand}" Grid.Column="1" Content="Присоединиться" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+            <Button IsVisible="{Binding Priv}" Command="{Binding MakeOrderToRoomCommand}" Grid.Column="1" Content="Подать заявку" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
         </Grid>
         <Grid Grid.Row="2" Background="#242424">
 

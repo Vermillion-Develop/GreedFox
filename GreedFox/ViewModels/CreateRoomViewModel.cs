@@ -70,14 +70,14 @@ public partial class CreateRoomViewModel : ViewModelBase
             if(LoginedUser.CurrentUser.RoleName != "Мастер" || LoginedUser.CurrentUser.RoleName != "Администратор")
             {
                 Error = "Недостаточно полномочий!";
-                var box = MessageBoxManager.GetMessageBoxStandard("Ошибка2", "Произошла ошибка при создании комнаты", ButtonEnum.Ok, Icon.Error).ShowAsync();
                 return;
             }
         }
         var result = await _gameApi.CreateRoomAsync(RoomName, Description, SelectedStatus.Id, Min, Max, SelectedGame.Id, SelectedAdult.Id);
         if(result == null)
         {
-            var box = MessageBoxManager.GetMessageBoxStandard("Ошибка", "Произошла ошибка при создании комнаты", ButtonEnum.Ok, Icon.Error).ShowAsync();
+            Error = "Ошибка на стороне сервера";
+            return;
         }
 
         await _gameApi.InsertIntoRoomAsync(LoginedUser.CurrentUser.Id, result);
