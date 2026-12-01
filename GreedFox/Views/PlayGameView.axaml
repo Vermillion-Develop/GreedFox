@@ -4,10 +4,10 @@
              xmlns:anim="https://github.com/whistyun/AnimatedImage.Avalonia"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" Width="300" Height="200"
+             mc:Ignorable="d" Width="300" Height="120"
              x:Class="GreedFox.Views.PlayGameView"
              x:DataType="vm:PlayGameViewModel">
-    <Grid>
+    <Grid Background="#242424">
         <Grid.Styles>
             <Style Selector="Button">
                 <Setter Property="Cursor" Value="Hand"/>
@@ -19,7 +19,7 @@
                 <Setter Property="Foreground" Value="White" />
             </Style>
         </Grid.Styles>
-        <TextBlock Text="Выберите действие" HorizontalAlignment="Center"/>
+        <TextBlock Text="Выберите действие" Foreground="White" HorizontalAlignment="Center"/>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
             <Button Command="{Binding GoToCreateRoomCommand}" CommandParameter="{Binding $parent[Window]}" HorizontalContentAlignment="Center" Content="Создать комнату" Width="150"/>
             <Button Command="{Binding GoToSeeRoomCommand}" CommandParameter="{Binding $parent[Window]}" HorizontalContentAlignment="Center" Content="Найти комнату" Width="150"/>

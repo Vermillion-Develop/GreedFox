@@ -131,7 +131,7 @@ public class GameApi : IGameApi
         }
     }
 
-    public async Task<ApiResult> InsertIntoRoomAsync(int user, int room)
+    public async Task<ApiResult> InsertIntoRoomAsync(int? user, int? room)
     {
         try
         {
@@ -146,6 +146,58 @@ public class GameApi : IGameApi
         catch (Exception ex)
         {
             return new ApiResult() { IsSuccess = false, ErrorMessage = ex.Message };
+        }
+    }
+
+    public async Task<List<AdultRate>> GetAdultsAsync()
+    {
+        try
+        {
+            var response = await _httpClient.GetFromJsonAsync<List<AdultRate>>("api/Game/getAdults");
+            if(response == null)
+            {
+                return new List<AdultRate>();
+            }
+            return response;
+        }
+        catch
+        {
+            return new List<AdultRate>();
+        }
+    }
+    public async Task<List<StatusRoom>> GetRoomStatuses()
+    {
+        try
+        {
+            var response = await _httpClient.GetFromJsonAsync<List<StatusRoom>>("api/Game/getStatusRoom");
+            if(response == null)
+            {
+                return new List<StatusRoom>();
+            }
+            return response;
+        }
+        catch
+        {
+            return new List<StatusRoom>();
+        }
+    }
+    public async Task<int?> CreateRoomAsync(string? name, string? description, int? statusRoom, int? min, int? max, int? gameId, int? adult)
+    {
+        try
+        {
+            CreateRoomRequestDTO request = new CreateRoomRequestDTO() { };
+            var response = await _httpClient.PostAsJsonAsync("api/Game/createRoom", request);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                return null;
+            }
+
+            return await response.Content.ReadFromJsonAsync<int?>();
+        }
+        catch (Exception ex)
+        {
+            return null;
         }
     }
 }

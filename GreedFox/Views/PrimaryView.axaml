@@ -29,6 +29,7 @@
                 </Border>
                 <TextBlock Foreground="White" FontSize="28" Margin="15,0,0,0" VerticalAlignment="Center" Text="GreedFox" />
             </StackPanel>
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20" Foreground="White" Text="Магазин игр"/>
             <ComboBox PlaceholderText="Меню" HorizontalContentAlignment="Center" PlaceholderForeground="White" Background="#242424" HorizontalAlignment="Right" VerticalAlignment="Center" Width="150" Margin="0,0,10,0">
                 <ComboBox.Items>
                     <Button Background="#242424" HorizontalAlignment="Stretch" Content="Заявки на турниры"/>

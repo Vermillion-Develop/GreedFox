@@ -1,0 +1,49 @@
+<Window xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GreedFox.ViewModels"
+             xmlns:anim="https://github.com/whistyun/AnimatedImage.Avalonia"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="GreedFox.Views.CreateRoomView"
+             x:DataType="vm:CreateRoomViewModel">
+    <Grid ColumnDefinitions="50*, 50*" RowDefinitions="10*, 90*" Background="#242424">
+        <Grid.Styles>
+            <Style Selector="Button">
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="Background" Value="#FF6600"/>
+            </Style>
+            <Style Selector="Button:pointerover /template/ ContentPresenter">
+                <Setter Property="Background" Value="orange" />
+                <Setter Property="Foreground" Value="White" />
+            </Style>
+        </Grid.Styles>
+      <TextBlock Grid.ColumnSpan="2" HorizontalAlignment="Center">
+            <Run FontSize="24" Foreground="White" Text="Создание комнаты:"/>
+            <Run FontSize="24" Foreground="White" Text="{Binding SelectedGame.Name}"/>
+      </TextBlock>
+        <WrapPanel Grid.Column="0" Grid.Row="1" Orientation="Vertical"> 
+            <WrapPanel.Styles>
+            <Style Selector="TextBlock">
+                <Setter Property="Foreground" Value="white"/>
+                <Setter Property="FontSize" Value="22"/>
+            </Style>
+            </WrapPanel.Styles>
+            <TextBlock Margin="0,0,0,15" Text="Название"/>
+            <TextBlock Margin="0,0,0,15" Text="Тип комнаты"/>
+            <TextBlock Margin="0,0,0,15"  Text="Возрастное ограничение"/>
+            <TextBlock Margin="0,0,0,15"  Text="Минимум игроков"/>
+            <TextBlock Margin="0,0,0,15"  Text="Максимум игроков"/>
+            <TextBlock Text="Описание"/>
+        </WrapPanel>
+        <StackPanel Grid.Column="1" Grid.Row="1">
+            <TextBox MaxLength="150" Margin="0,0,0,10" HorizontalAlignment="Stretch"/>
+            <ComboBox ItemsSource="{Binding GettedStatusesRoom}" DisplayMemberBinding="{Binding Name}" Margin="0,0,0,10" HorizontalAlignment="Stretch"/>
+            <ComboBox ItemsSource="{Binding GettedAdult}" DisplayMemberBinding="{Binding Name}" Margin="0,0,0,10" HorizontalAlignment="Stretch"/>
+            <NumericUpDown Minimum="2" FormatString="1" Increment="1" Margin="0,0,0,10" HorizontalAlignment="Stretch"/>
+            <NumericUpDown Minimum="2" FormatString="1" Increment="1" Margin="0,0,0,10" HorizontalAlignment="Stretch"/>
+            <TextBox MaxLength="150" HorizontalAlignment="Stretch"/>
+        </StackPanel>
+    </Grid>   
+</Window>

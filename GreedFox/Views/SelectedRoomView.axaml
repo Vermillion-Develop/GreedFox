@@ -59,12 +59,25 @@
                                 <TextBlock Foreground="White" Margin="0,0,15,0" Text="{Binding SecondName}"/>
                                 <TextBlock Foreground="White" Margin="0,0,15,0" Text="{Binding AdultRateName}"/>
                                 <TextBlock Foreground="White" Margin="0,0,15,0" Text="{Binding StatusUserName}"/>
+                                <TextBlock Foreground="White" Margin="0,0,15,0" Text="{Binding RoleName}"/>
                             </WrapPanel>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
             </WrapPanel>
-            <WrapPanel Grid.Column="1">
+            <WrapPanel Grid.Column="1" Orientation="Vertical">
+                <TextBlock>
+                    <Run Foreground="White" Text="Название:"/>
+                    <Run Foreground="White" Text="{Binding SelectedRoom.Name}"/>
+                </TextBlock>
+                <TextBlock>
+                    <Run Foreground="White" Text="Ограничение по возрасту:"/>
+                    <Run Foreground="White" Text="{Binding SelectedRoom.AdultDateName}"/>
+                </TextBlock>
+                <TextBlock>
+                    <Run Foreground="White" Text="Тип комнаты:"/>
+                    <Run Foreground="White" Text="{Binding SelectedRoom.StatusRoomName}"/>
+                </TextBlock>
                 <TextBlock>
                     <Run Foreground="White" Text="Описание:"/>
                     <Run Foreground="White" Text="{Binding SelectedRoom.Description}"/>

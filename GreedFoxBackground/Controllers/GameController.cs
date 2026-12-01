@@ -224,5 +224,62 @@ namespace GreedFoxBackground.Controllers
                 return BadRequest(new {message = "Произошла ошибка при попытке присоединиться"});
             }
         }
+
+        [HttpGet("getStatusRoom")]
+        public async Task <ActionResult<IEnumerable<StatusRoom>>> GetStatusesRoom()
+        {
+            try
+            {
+                var list = await _context.StatusesRoom.ToListAsync();
+                return Ok(list);
+
+            }
+            catch (Exception ex)
+            {
+                return BadRequest($"{ex.Message}");
+            }
+        }
+
+        [HttpGet("getAdult")]
+        public async Task <ActionResult<IEnumerable<AdultRate>>> GetAdults()
+        {
+            try
+            {
+                var list = await _context.AdultRates.ToListAsync();
+                return Ok(list);
+            }
+            catch(Exception ex)
+            {
+                return BadRequest($"{ex.Message}");
+            }
+        }
+
+        [HttpPost("createRoom")]
+        public async Task <ActionResult<int>> CreateRoomAsync([FromBody] CreateRoomRequestDTO request)
+        {
+            using var transaction = await _context.Database.BeginTransactionAsync();
+            try
+            {
+                var newRoom = new Room()
+                {
+                    Name  = request.Name,
+                    Description = request.Description,
+                    StatusRoomId = request.StatusRoomId,
+                    Minplayers = request.Minplayers,
+                    Maxplayers = request.Maxplayers,
+                    GameId = request.GameId,
+                    Currentusers = request.Currentusers,
+                    AdultDateId = request.AdultDateId
+                };
+                await _context.Rooms.AddAsync(newRoom);
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+                return newRoom.Id;
+            }
+            catch(Exception ex)
+            {
+                return BadRequest();
+            }
+        }
     }
 }
