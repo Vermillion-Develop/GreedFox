@@ -153,7 +153,7 @@ public class GameApi : IGameApi
     {
         try
         {
-            var response = await _httpClient.GetFromJsonAsync<List<AdultRate>>("api/Game/getAdults");
+            var response = await _httpClient.GetFromJsonAsync<List<AdultRate>>("api/Game/getAdult");
             if(response == null)
             {
                 return new List<AdultRate>();
@@ -185,7 +185,7 @@ public class GameApi : IGameApi
     {
         try
         {
-            CreateRoomRequestDTO request = new CreateRoomRequestDTO() { };
+            CreateRoomRequestDTO request = new CreateRoomRequestDTO() {Name = name, Description = description, StatusRoomId = statusRoom, Minplayers = min, Maxplayers = max, GameId = gameId, AdultDateId = adult, Currentusers = 0 };
             var response = await _httpClient.PostAsJsonAsync("api/Game/createRoom", request);
 
             if (!response.IsSuccessStatusCode)

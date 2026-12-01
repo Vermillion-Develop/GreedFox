@@ -54,7 +54,7 @@ public partial class CreateRoomViewModel : ViewModelBase
         _mainViewModel = current;
         _selectedGame = selectedGame;
         _gameApi = new GameApi();
-        _ = GetData();
+        _ = GetAdult();
     }
 
     [RelayCommand]
@@ -70,6 +70,7 @@ public partial class CreateRoomViewModel : ViewModelBase
             if(LoginedUser.CurrentUser.RoleName != "Мастер" || LoginedUser.CurrentUser.RoleName != "Администратор")
             {
                 Error = "Недостаточно полномочий!";
+                var box = MessageBoxManager.GetMessageBoxStandard("Ошибка2", "Произошла ошибка при создании комнаты", ButtonEnum.Ok, Icon.Error).ShowAsync();
                 return;
             }
         }
@@ -84,16 +85,20 @@ public partial class CreateRoomViewModel : ViewModelBase
         current.Close(true);
     }
 
-    private async Task GetData()
+    private async Task GetAdult()
     {
         var adults = await _gameApi.GetAdultsAsync();
-        var statuses = await _gameApi.GetRoomStatuses();
         GettedAdult.Clear();
-        GettedStatusesRoom.Clear();
         foreach (var adult in adults) 
         {
             GettedAdult.Add(adult);
         }
+        await GetStatus();
+    }
+    private async Task GetStatus()
+    {
+        var statuses = await _gameApi.GetRoomStatuses();
+        GettedStatusesRoom.Clear();
         foreach (var status in statuses) 
         {
             GettedStatusesRoom.Add(status);

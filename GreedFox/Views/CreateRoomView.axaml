@@ -38,12 +38,14 @@
             <TextBlock Text="Описание"/>
         </WrapPanel>
         <StackPanel Grid.Column="1" Grid.Row="1">
-            <TextBox MaxLength="150" Margin="0,0,0,10" HorizontalAlignment="Stretch"/>
-            <ComboBox ItemsSource="{Binding GettedStatusesRoom}" DisplayMemberBinding="{Binding Name}" Margin="0,0,0,10" HorizontalAlignment="Stretch"/>
-            <ComboBox ItemsSource="{Binding GettedAdult}" DisplayMemberBinding="{Binding Name}" Margin="0,0,0,10" HorizontalAlignment="Stretch"/>
-            <NumericUpDown Minimum="2" FormatString="1" Increment="1" Margin="0,0,0,10" HorizontalAlignment="Stretch"/>
-            <NumericUpDown Minimum="2" FormatString="1" Increment="1" Margin="0,0,0,10" HorizontalAlignment="Stretch"/>
-            <TextBox MaxLength="150" HorizontalAlignment="Stretch"/>
+            <TextBox Text="{Binding RoomName, Mode=TwoWay}" MaxLength="150" Margin="0,0,0,10" HorizontalAlignment="Stretch"/>
+            <ComboBox SelectedItem="{Binding SelectedStatus}" ItemsSource="{Binding GettedStatusesRoom, Mode=TwoWay}" DisplayMemberBinding="{Binding Name}" Margin="0,0,0,10" HorizontalAlignment="Stretch"/>
+            <ComboBox SelectedItem="{Binding SelectedAdult}" ItemsSource="{Binding GettedAdult, Mode=TwoWay}" DisplayMemberBinding="{Binding Name}" Margin="0,0,0,10" HorizontalAlignment="Stretch"/>
+            <NumericUpDown Text="{Binding Min, Mode=TwoWay}" Minimum="2" Increment="1" Margin="0,0,0,10" HorizontalAlignment="Stretch"/>
+            <NumericUpDown Text="{Binding Max, Mode= TwoWay}" Minimum="2" Increment="1" Margin="0,0,0,10" HorizontalAlignment="Stretch"/>
+            <TextBox Text="{Binding Description, Mode=TwoWay}" MaxLength="150" HorizontalAlignment="Stretch"/>
+            <TextBlock Text="{Binding Error}" Foreground="Red"/>
         </StackPanel>
+            <Button Command="{Binding CreateRoomCommand}" CommandParameter="{Binding $parent[Window]}" Content="Создать" Grid.Row="1" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,15" FontSize="20"/>
     </Grid>   
 </Window>

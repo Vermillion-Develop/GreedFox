@@ -202,7 +202,7 @@ namespace GreedFoxBackground.Controllers
             using var transaction = await _context.Database.BeginTransactionAsync();
             try
             {
-                var existUser = await _context.Players.Where(x => x.UserId == request.UserId).FirstOrDefaultAsync();
+                var existUser = await _context.Players.Where(x => x.UserId == request.UserId && x.RoomId == request.RoomId).FirstOrDefaultAsync();
                 if(existUser != null)
                 {
                     return BadRequest(new { message = "Вы уже состоите в этой комнате" });
