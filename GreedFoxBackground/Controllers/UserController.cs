@@ -186,7 +186,7 @@ namespace GreedFoxBackground.Controllers
                     return BadRequest(new { message = "Заявка не найдена." });
                 }
 
-                existedOrder.DateChanged = DateTime.Now;
+                existedOrder.DateChanged = DateTime.UtcNow;
                 existedOrder.StatusOrderId = request.StatusId;
                 existedOrder.Description = request.Description;
 
@@ -197,7 +197,7 @@ namespace GreedFoxBackground.Controllers
             catch (Exception ex)
             {
                 await transaction.RollbackAsync();
-                return BadRequest(ex);
+                return BadRequest(ex.Message);
             }
         }
 
