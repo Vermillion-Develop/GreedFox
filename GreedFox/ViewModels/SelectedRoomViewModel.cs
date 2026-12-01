@@ -120,6 +120,12 @@ public partial class SelectedRoomViewModel : ViewModelBase
     }
 
     [RelayCommand]
+    public async Task OpenRoomsList()
+    {
+        await _mainWindowModel.GoToRoom();
+    }
+
+    [RelayCommand]
     public async Task QuitAsync()
     {
         LoginedUser.CurrentUser = null;
@@ -129,5 +135,11 @@ public partial class SelectedRoomViewModel : ViewModelBase
     public async Task OpenLibraryAsync()
     {
         await _mainWindowModel.GoToLibrary();
+    }
+
+    [RelayCommand]
+    public async Task OpenOrderList()
+    {
+        await _mainWindowModel.GoToOrders();
     }
 }

@@ -120,5 +120,16 @@ public partial class AboutGameViewModel : ViewModelBase
         await _mainWindowModel.GoToLibrary();
     }
 
+    [RelayCommand]
+    public async Task OpenRoomsList()
+    {
+        await _mainWindowModel.GoToRoom();
+    }
+
+    [RelayCommand]
+    public async Task OpenOrderList()
+    {
+        await _mainWindowModel.GoToOrders();
+    }
 
 }

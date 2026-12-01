@@ -82,4 +82,11 @@ public partial class PrimaryViewModel : ViewModelBase
     {
         await _mainWindowModel.GoToRoom();
     }
+
+    [RelayCommand]
+    public async Task OpenOrderList()
+    {
+        await _mainWindowModel.GoToOrders();
+    }
+
 }

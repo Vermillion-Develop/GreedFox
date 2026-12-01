@@ -48,4 +48,9 @@ public partial class MainViewModel : ViewModelBase
     {
         CurrentContentPage = new SelectedRoomViewModel(this, selectedRoom); 
     }
+
+    public async Task GoToOrders()
+    {
+        CurrentContentPage = new OrdersViewModel(this);
+    }
 }

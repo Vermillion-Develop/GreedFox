@@ -42,6 +42,9 @@
     <Compile Update="Views\CreateRoomView.axaml.cs">
       <DependentUpon>CreateRoomView.axaml</DependentUpon>
     </Compile>
+    <Compile Update="Views\OrdersView.axaml.cs">
+      <DependentUpon>OrdersView.axaml</DependentUpon>
+    </Compile>
     <Compile Update="Views\SelectedRoomView.axaml.cs">
       <DependentUpon>SelectedRoomView.axaml</DependentUpon>
     </Compile>

@@ -281,5 +281,68 @@ namespace GreedFoxBackground.Controllers
                 return BadRequest();
             }
         }
+
+        [HttpGet("getOrders")]
+        public async Task<ActionResult<IEnumerable<OrderDTO>>> GetOrders(int? userId, int? roleId)
+        {
+            try
+            {
+                if (roleId == 3)
+                {
+                    var list = await (from o in _context.Orders
+                                      join
+                                      s in _context.StatusesOrder on o.StatusOrderId equals s.Id
+                                      join
+                                      u in _context.Users on o.UserId equals u.Id
+                                      join
+                                      r in _context.Rooms on o.RoomId equals r.Id
+                                      where o.UserId == userId
+                                      select new OrderDTO()
+                                      {
+                                          Id = o.Id,
+                                          RoomId = o.RoomId,
+                                          UserId = o.UserId,
+                                          StatusOrderId = o.StatusOrderId,
+                                          Description = o.Description,
+                                          DateMaded = o.DateMaded,
+                                          DateChanged = o.DateChanged,
+
+                                          RoomName = r.Name,
+                                          UserName = u.Name,
+                                          StatusOrderName = s.Name
+                                      }).ToListAsync();
+                    return Ok(list);
+                }
+                else
+                {
+                    var list = await (from o in _context.Orders
+                                      join
+                                      s in _context.StatusesOrder on o.StatusOrderId equals s.Id
+                                      join
+                                      u in _context.Users on o.UserId equals u.Id
+                                      join
+                                      r in _context.Rooms on o.RoomId equals r.Id
+                                      select new OrderDTO()
+                                      {
+                                          Id = o.Id,
+                                          RoomId = o.RoomId,
+                                          UserId = o.UserId,
+                                          StatusOrderId = o.StatusOrderId,
+                                          Description = o.Description,
+                                          DateMaded = o.DateMaded,
+                                          DateChanged = o.DateChanged,
+
+                                          RoomName = r.Name,
+                                          UserName = u.Name,
+                                          StatusOrderName = s.Name
+                                      }).ToListAsync();
+                    return Ok(list);
+                }
+            }
+            catch(Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
     }
 }

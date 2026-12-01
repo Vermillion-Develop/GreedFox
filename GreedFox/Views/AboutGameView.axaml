@@ -31,9 +31,9 @@
             </StackPanel>
             <ComboBox PlaceholderText="Меню" HorizontalContentAlignment="Center" PlaceholderForeground="White" Background="#242424" HorizontalAlignment="Right" VerticalAlignment="Center" Width="150" Margin="0,0,10,0">
                 <ComboBox.Items>
-                    <Button HorizontalAlignment="Stretch" Content="Заявки на турниры"/>
+                    <Button Command="{Binding OpenOrderListCommand}" HorizontalAlignment="Stretch" Content="Заявки на турниры"/>
                     <Button Command="{Binding OpenShopCommand}" HorizontalAlignment="Stretch" Content="Магазин игр"/>
-                    <Button HorizontalAlignment="Stretch" Content="Комнаты"/>
+                    <Button Command="{Binding OpenRoomsListCommand}"  HorizontalAlignment="Stretch" Content="Комнаты"/>
                     <Button Command="{Binding OpenLibraryCommand}" HorizontalAlignment="Stretch" Content="Библиотека"/>
                     <Button Command="{Binding QuitCommand}" HorizontalAlignment="Stretch" Content="Выход"/>
                 </ComboBox.Items>

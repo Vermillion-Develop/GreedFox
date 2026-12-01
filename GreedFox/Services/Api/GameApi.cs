@@ -28,7 +28,7 @@ public class GameApi : IGameApi
         try
         {
             var response = await _httpClient.GetFromJsonAsync<List<GameDTO?>>("api/Game/getGames");
-            if(response == null)
+            if (response == null)
             {
                 return new List<GameDTO?>();
             }
@@ -49,7 +49,7 @@ public class GameApi : IGameApi
 
             if (response == null)
             {
-                var box = MessageBoxManager.GetMessageBoxStandard("Сука","Нулл", ButtonEnum.Ok);
+                var box = MessageBoxManager.GetMessageBoxStandard("Сука", "Нулл", ButtonEnum.Ok);
                 return new List<GenresInGameDTO?>();
             }
             return response;
@@ -66,7 +66,7 @@ public class GameApi : IGameApi
 
         try
         {
-            BuyGameRequestDTO request = new BuyGameRequestDTO() {UserId = userId, GameId = gameId, Status = status, LicensionId = licensionId, DateExpired = dateExpired };
+            BuyGameRequestDTO request = new BuyGameRequestDTO() { UserId = userId, GameId = gameId, Status = status, LicensionId = licensionId, DateExpired = dateExpired };
             var response = await _httpClient.PostAsJsonAsync("api/Game/buyGame", request);
             if (response.IsSuccessStatusCode)
             {
@@ -74,7 +74,7 @@ public class GameApi : IGameApi
             }
             return new ApiResult { IsSuccess = false, ErrorMessage = await response.Content.ReadAsStringAsync() };
         }
-        catch(Exception ex)
+        catch (Exception ex)
         {
             return new ApiResult { IsSuccess = false, ErrorMessage = ex.Message };
         }
@@ -84,13 +84,13 @@ public class GameApi : IGameApi
         try
         {
             var response = await _httpClient.GetFromJsonAsync<List<ListGamesDTO>>($"api/Game/getLibrary?userId={userId}");
-            if(response == null)
+            if (response == null)
             {
                 return new List<ListGamesDTO>();
             }
             return response;
         }
-        catch (Exception ex) 
+        catch (Exception ex)
         {
             return new List<ListGamesDTO>();
         }
@@ -100,13 +100,13 @@ public class GameApi : IGameApi
         try
         {
             var response = await _httpClient.GetFromJsonAsync<List<RoomDTO>>("api/Game/getRooms");
-            if(response == null)
+            if (response == null)
             {
                 return new List<RoomDTO>();
             }
             return response;
         }
-        catch(Exception ex)
+        catch (Exception ex)
         {
             return new List<RoomDTO>();
         }
@@ -117,7 +117,7 @@ public class GameApi : IGameApi
         try
         {
             var response = await _httpClient.GetFromJsonAsync<List<PlayerInRoom>>($"api/Game/getUsers?roomId={roomId}");
-            if(response == null)
+            if (response == null)
             {
 
                 return new List<PlayerInRoom>();
@@ -125,8 +125,8 @@ public class GameApi : IGameApi
             }
             return response;
         }
-        catch(Exception ex)
-        { 
+        catch (Exception ex)
+        {
             return new List<PlayerInRoom>();
         }
     }
@@ -135,11 +135,11 @@ public class GameApi : IGameApi
     {
         try
         {
-            PlayerInRoom request = new PlayerInRoom() { RoomId = room , UserId = user};
-            var response = await _httpClient.PostAsJsonAsync("api/Game/insertRoom",request);
+            PlayerInRoom request = new PlayerInRoom() { RoomId = room, UserId = user };
+            var response = await _httpClient.PostAsJsonAsync("api/Game/insertRoom", request);
             if (response.IsSuccessStatusCode)
             {
-                return new ApiResult() {IsSuccess = true, ErrorMessage = await response.Content.ReadAsStringAsync() };
+                return new ApiResult() { IsSuccess = true, ErrorMessage = await response.Content.ReadAsStringAsync() };
             }
             return new ApiResult() { IsSuccess = false, ErrorMessage = await response.Content.ReadAsStringAsync() };
         }
@@ -154,7 +154,7 @@ public class GameApi : IGameApi
         try
         {
             var response = await _httpClient.GetFromJsonAsync<List<AdultRate>>("api/Game/getAdult");
-            if(response == null)
+            if (response == null)
             {
                 return new List<AdultRate>();
             }
@@ -170,7 +170,7 @@ public class GameApi : IGameApi
         try
         {
             var response = await _httpClient.GetFromJsonAsync<List<StatusRoom>>("api/Game/getStatusRoom");
-            if(response == null)
+            if (response == null)
             {
                 return new List<StatusRoom>();
             }
@@ -185,7 +185,7 @@ public class GameApi : IGameApi
     {
         try
         {
-            CreateRoomRequestDTO request = new CreateRoomRequestDTO() {Name = name, Description = description, StatusRoomId = statusRoom, Minplayers = min, Maxplayers = max, GameId = gameId, AdultDateId = adult, Currentusers = 0 };
+            CreateRoomRequestDTO request = new CreateRoomRequestDTO() { Name = name, Description = description, StatusRoomId = statusRoom, Minplayers = min, Maxplayers = max, GameId = gameId, AdultDateId = adult, Currentusers = 0 };
             var response = await _httpClient.PostAsJsonAsync("api/Game/createRoom", request);
 
             if (!response.IsSuccessStatusCode)
@@ -201,6 +201,21 @@ public class GameApi : IGameApi
         }
     }
 
-
+    public async Task<List<OrderDTO>> GetOrdersAsync(int? userId, int? roleId)
+    {
+        try
+        {
+            var response = await _httpClient.GetFromJsonAsync<List<OrderDTO>>($"api/Game/getOrders?userId={userId}&roleId={roleId}");
+            if(response == null)
+            {
+                return new List<OrderDTO>();
+            }
+            return response;
+        }
+        catch (Exception ex)
+        {
+            return new List<OrderDTO>();
+        }
+    }
 }
 

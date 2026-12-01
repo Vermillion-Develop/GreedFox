@@ -110,4 +110,10 @@ public partial class GameLibraryViewModel : ViewModelBase
         };
         win.Show();
     }
+
+    [RelayCommand]
+    public async Task OpenOrderList()
+    {
+        await _mainWindowModel.GoToOrders();
+    }
 }

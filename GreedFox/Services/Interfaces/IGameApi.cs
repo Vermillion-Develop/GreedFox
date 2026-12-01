@@ -18,4 +18,5 @@ public interface IGameApi
     Task<List<StatusRoom>> GetRoomStatuses();
     Task<List<AdultRate>> GetAdultsAsync();
     Task<int?> CreateRoomAsync(string? name, string? description, int? statusRoom, int? min, int? max, int? gameId, int? adult);
+    Task<List<OrderDTO>> GetOrdersAsync(int? userId, int? roleId);
 }
