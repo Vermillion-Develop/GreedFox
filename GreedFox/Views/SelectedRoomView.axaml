@@ -35,8 +35,7 @@
                     <Button Command="{Binding OpenShopCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Магазин игр"/>
                     <Button Command="{Binding OpenRoomsListCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Комнаты"/>
                     <Button Command="{Binding OpenLibraryCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Библиотека"/>
-                    <Button Command="{Binding QuitCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Выход"/>
-                </ComboBox.Items>
+                    <Button Command="{Binding QuitCommand}" CommandParameter="{Binding $parent[Window]}" Background="#242424" HorizontalAlignment="Stretch" Content="Выход"/>                </ComboBox.Items>
                 <ComboBox.Styles>
                     <Style Selector="ComboBoxItem">
                         <Setter Property="Padding" Value="0"/>
@@ -54,7 +53,7 @@
                 <ListBox ItemsSource="{Binding FiltredUsers}" Background="Transparent">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <WrapPanel Orientation="Horizontal"> 
+                            <WrapPanel Orientation="Horizontal">
                                 <TextBlock Foreground="White" Margin="0,0,15,0" Text="{Binding Name}"/>
                                 <TextBlock Foreground="White" Margin="0,0,15,0" Text="{Binding SecondName}"/>
                                 <TextBlock Foreground="White" Margin="0,0,15,0" Text="{Binding AdultRateName}"/>

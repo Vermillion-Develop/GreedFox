@@ -36,8 +36,7 @@
                     <Button Command="{Binding OpenShopCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Магазин игр"/>
                     <Button Command="{Binding OpenRoomsListCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Комнаты"/>
                     <Button Command="{Binding OpenLibraryCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Библиотека"/>
-                    <Button Command="{Binding QuitCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Выход"/>
-                </ComboBox.Items>
+                    <Button Command="{Binding QuitCommand}" CommandParameter="{Binding $parent[Window]}" Background="#242424" HorizontalAlignment="Stretch" Content="Выход"/>                </ComboBox.Items>
                 <ComboBox.Styles>
                     <Style Selector="ComboBoxItem">
                         <Setter Property="Padding" Value="0"/>
@@ -67,11 +66,11 @@
                             <Border BorderThickness="2" BorderBrush="#E85201" CornerRadius="5">
                                 <Grid Cursor="hand" VerticalAlignment="Center" HorizontalAlignment="Center" Width="220" Height="220">
                                     <Button Command="{Binding $parent[ListBox].DataContext.OpenOptionsMenuCommand}" CommandParameter="{Binding}" HorizontalAlignment="Stretch" ZIndex="5" Background="Transparent" VerticalAlignment="Stretch">
-                                    <Button.Styles>
-                                        <Style Selector=":pointerover /template/ ContentPresenter">
-                                            <Setter Property="Background" Value="transparent"/>
-                                        </Style>
-                                    </Button.Styles>
+                                        <Button.Styles>
+                                            <Style Selector=":pointerover /template/ ContentPresenter">
+                                                <Setter Property="Background" Value="transparent"/>
+                                            </Style>
+                                        </Button.Styles>
                                     </Button>
                                     <StackPanel VerticalAlignment="Center" Orientation="Vertical">
                                         <Border CornerRadius="25" ClipToBounds="True" MinHeight="25" MinWidth="25" MaxWidth="100" MaxHeight="100">

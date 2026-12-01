@@ -30,15 +30,14 @@
                 <TextBlock Foreground="White" FontSize="28" Margin="15,0,0,0" VerticalAlignment="Center" Text="GreedFox" />
             </StackPanel>
             <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20" Foreground="White" Text="Библиотека игр"/>
-            <ComboBox PlaceholderText="Меню" HorizontalContentAlignment="Center" PlaceholderForeground="White" 
+            <ComboBox PlaceholderText="Меню" HorizontalContentAlignment="Center" PlaceholderForeground="White"
                       Background="#242424" HorizontalAlignment="Right" VerticalAlignment="Center" Width="150" Margin="0,0,10,0">
                 <ComboBox.Items>
                     <Button Command="{Binding OpenOrderListCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Заявки на турниры"/>
                     <Button Command="{Binding OpenShopCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Магазин игр"/>
                     <Button Command="{Binding OpenRoomsListCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Комнаты"/>
                     <Button Command="{Binding OpenLibraryCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Библиотека"/>
-                    <Button Command="{Binding QuitCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Выход"/>
-                </ComboBox.Items>
+                    <Button Command="{Binding QuitCommand}" CommandParameter="{Binding $parent[Window]}" Background="#242424" HorizontalAlignment="Stretch" Content="Выход"/>                </ComboBox.Items>
                 <ComboBox.Styles>
                     <Style Selector="ComboBoxItem">
                         <Setter Property="Padding" Value="0"/>
@@ -66,15 +65,15 @@
                 </TextBlock>
                 <TextBlock FontSize="18" Foreground="White" Text="Описание"/>
                 <TextBox MinHeight="100" Text="{Binding Description, Mode=TwoWay}"/>
-            <StackPanel Orientation="Horizontal">
-                <Button Command="{Binding ChangeStatusToAproveCommand}" Content="Подтвердить"/>
-                <Button Command="{Binding ChangeStatusToDeniedCommand}" Content="Отклонить"/>
+                <StackPanel Orientation="Horizontal">
+                    <Button Command="{Binding ChangeStatusToAproveCommand}" Content="Подтвердить"/>
+                    <Button Command="{Binding ChangeStatusToDeniedCommand}" Content="Отклонить"/>
+                </StackPanel>
             </StackPanel>
-            </StackPanel>
-                        
+
         </Grid>
         <Grid Grid.Row="2" Background="#242424">
-           
+
         </Grid>
     </Grid>
 </UserControl>

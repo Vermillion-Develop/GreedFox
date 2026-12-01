@@ -35,8 +35,7 @@
                     <Button Command="{Binding OpenShopCommand}" HorizontalAlignment="Stretch" Content="Магазин игр"/>
                     <Button Command="{Binding OpenRoomsListCommand}"  HorizontalAlignment="Stretch" Content="Комнаты"/>
                     <Button Command="{Binding OpenLibraryCommand}" HorizontalAlignment="Stretch" Content="Библиотека"/>
-                    <Button Command="{Binding QuitCommand}" HorizontalAlignment="Stretch" Content="Выход"/>
-                </ComboBox.Items>
+                    <Button Command="{Binding QuitCommand}" CommandParameter="{Binding $parent[Window]}" Background="#242424" HorizontalAlignment="Stretch" Content="Выход"/>                </ComboBox.Items>
                 <ComboBox.Styles>
                     <Style Selector="ComboBoxItem">
                         <Setter Property="Padding" Value="0"/>

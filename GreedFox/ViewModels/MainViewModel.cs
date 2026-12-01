@@ -1,4 +1,6 @@
+using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
+using GreedFox.Services;
 using GreedFox.Views;
 using GreedFoxShared.SharedModels;
 using System.Collections.ObjectModel;
@@ -23,6 +25,7 @@ public partial class MainViewModel : ViewModelBase
 
     public async Task GoToStart()
     {
+        LoginedUser.CurrentUser = null;
         CurrentContentPage = new StartViewModel(this);
     }
 

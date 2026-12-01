@@ -59,7 +59,8 @@ public partial class SelectedOrderViewModel : ViewModelBase
     {
         if (string.IsNullOrWhiteSpace(Description))
         {
-            Error = "Напишите причину";
+            var box = MessageBoxManager.GetMessageBoxStandard("Фыр-фыр-фыр", "Напишите причину отказа", ButtonEnum.Ok, Icon.Plus);
+            return;
         }
         var result = await _userApi.ChangeStatusOrder(SelectedOrder.UserId, SelectedOrder.RoomId, 2, Description);
         if (result.IsSuccess)
@@ -85,10 +86,22 @@ public partial class SelectedOrderViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    public async Task QuitAsync()
+    public async Task QuitAsync(Window current)
     {
-        LoginedUser.CurrentUser = null;
-        await _mainWindowModel.GoToStart();
+
+        QuitView quitView = new QuitView()
+        {
+            DataContext = new QuitViewModel(_mainWindowModel)
+        };
+        bool result = await quitView.ShowDialog<bool>(current);
+        if (result)
+        {
+            await _mainWindowModel.GoToStart();
+        }
+        else
+        {
+            return;
+        }
     }
     [RelayCommand]
     public async Task OpenLibraryAsync()

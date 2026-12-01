@@ -26,15 +26,14 @@
                 <TextBlock Foreground="White" FontSize="28" Margin="15,0,0,0" VerticalAlignment="Center" Text="GreedFox" />
             </StackPanel>
             <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20" Foreground="White" Text="Библиотека игр"/>
-            <ComboBox PlaceholderText="Меню" HorizontalContentAlignment="Center" PlaceholderForeground="White" 
+            <ComboBox PlaceholderText="Меню" HorizontalContentAlignment="Center" PlaceholderForeground="White"
                       Background="#242424" HorizontalAlignment="Right" VerticalAlignment="Center" Width="150" Margin="0,0,10,0">
                 <ComboBox.Items>
                     <Button Command="{Binding OpenOrderListCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Заявки на турниры"/>
                     <Button Command="{Binding OpenShopCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Магазин игр"/>
                     <Button Command="{Binding OpenRoomsListCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Комнаты"/>
                     <Button Command="{Binding OpenLibraryCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Библиотека"/>
-                    <Button Command="{Binding QuitCommand}" Background="#242424" HorizontalAlignment="Stretch" Content="Выход"/>
-                </ComboBox.Items>
+                    <Button Command="{Binding QuitCommand}" CommandParameter="{Binding $parent[Window]}" Background="#242424" HorizontalAlignment="Stretch" Content="Выход"/>                </ComboBox.Items>
                 <ComboBox.Styles>
                     <Style Selector="ComboBoxItem">
                         <Setter Property="Padding" Value="0"/>
@@ -59,25 +58,25 @@
                                 </Button.Styles>
                             </Button>
                             <Border BorderThickness="2" BorderBrush="#E85201" CornerRadius="5" Padding="15">
-                            <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-                            <Button HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="Transparent"/>
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Margin="0,0,10,0" FontSize="20" Foreground="White" Text="{Binding StatusOrderName}"/>
-                                <TextBlock Margin="0,0,10,0" FontSize="20" Foreground="White" Text="{Binding DateMaded}"/>
-                                <TextBlock Margin="0,0,10,0" FontSize="20" Foreground="White" Text="{Binding DateChanged}"/>
-                                <TextBlock Margin="0,0,10,0" FontSize="20" Foreground="White" Text="{Binding UserName}"/>
-                                <TextBlock Margin="0,0,10,0" FontSize="20" Foreground="White" Text="{Binding RoomName}"/>
-                                <TextBlock Margin="0,0,10,0" FontSize="20" Foreground="White" Text="{Binding Description}"/>
-                            </StackPanel>
-                            </Grid>
-                       </Border>
+                                <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                                    <Button HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="Transparent"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Margin="0,0,10,0" FontSize="20" Foreground="White" Text="{Binding StatusOrderName}"/>
+                                        <TextBlock Margin="0,0,10,0" FontSize="20" Foreground="White" Text="{Binding DateMaded}"/>
+                                        <TextBlock Margin="0,0,10,0" FontSize="20" Foreground="White" Text="{Binding DateChanged}"/>
+                                        <TextBlock Margin="0,0,10,0" FontSize="20" Foreground="White" Text="{Binding UserName}"/>
+                                        <TextBlock Margin="0,0,10,0" FontSize="20" Foreground="White" Text="{Binding RoomName}"/>
+                                        <TextBlock Margin="0,0,10,0" FontSize="20" Foreground="White" Text="{Binding Description}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
                         </Grid>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
         </Grid>
         <Grid Grid.Row="2" Background="#242424">
-           
+
         </Grid>
     </Grid>
 </UserControl>

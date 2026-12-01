@@ -48,10 +48,22 @@ public partial class RoomListViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    public async Task QuitAsync()
+    public async Task QuitAsync(Window current)
     {
-        LoginedUser.CurrentUser = null;
-        await _mainWindowModel.GoToStart();
+
+        QuitView quitView = new QuitView()
+        {
+            DataContext = new QuitViewModel(_mainWindowModel)
+        };
+        bool result = await quitView.ShowDialog<bool>(current);
+        if (result)
+        {
+            await _mainWindowModel.GoToStart();
+        }
+        else
+        {
+            return;
+        }
     }
     [RelayCommand]
     public async Task OpenLibraryAsync()
