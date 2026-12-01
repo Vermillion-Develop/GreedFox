@@ -52,6 +52,7 @@ public partial class OrdersViewModel : ViewModelBase
         }
     }
 
+    [RelayCommand]
     public async Task GoToSelectedOrder(OrderDTO selected)
     {
         await _mainWindowModel.GoToSelectedOrder(selected);

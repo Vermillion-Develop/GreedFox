@@ -16,10 +16,6 @@
         <Style Selector="TextBox">
             <Setter Property="MaxLength" Value="150"/>
         </Style>
-        <Style Selector="Button:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="orange" />
-            <Setter Property="Foreground" Value="White" />
-        </Style>
     </UserControl.Styles>
     <Grid RowDefinitions="20*, 60*, 20*">
         <Grid Grid.Row="0" Background="#E85201">
@@ -55,7 +51,7 @@
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <Grid HorizontalAlignment="Stretch">
-                            <Button Command="{Binding $parent[ListBox].DataContext.GoToSelectedOrderCommand}" CommandParameter="{Binding}" ZIndex="5" Background="Transparent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                            <Button   IsVisible="{Binding $parent[ListBox].DataContext.RoleManager}" Command="{Binding $parent[ListBox].DataContext.GoToSelectedOrderCommand}" CommandParameter="{Binding}" ZIndex="5" Background="Transparent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
                                 <Button.Styles>
                                     <Style Selector=":pointerover /template/ ContentPresenter">
                                         <Setter Property="Background" Value="transparent"/>
