@@ -158,8 +158,8 @@ namespace GreedFoxBackground.Controllers
                     RoomId = request.RoomId,
                     UserId = request.UserId,
                     StatusOrderId = 1,
-                    DateMaded = DateTime.Now,
-                    DateChanged = DateTime.Now,
+                    DateMaded = DateTime.UtcNow,
+                    DateChanged = DateTime.UtcNow,
                     Description = ""
                 };
                 await _context.Orders.AddAsync(newOrder);
@@ -170,7 +170,7 @@ namespace GreedFoxBackground.Controllers
             catch(Exception ex)
             {
                 await transaction.RollbackAsync();
-                return BadRequest(ex);
+                return BadRequest(ex.Message);
             }
         }
 
@@ -200,5 +200,6 @@ namespace GreedFoxBackground.Controllers
                 return BadRequest(ex);
             }
         }
+
     }
 }
