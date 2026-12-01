@@ -82,7 +82,7 @@ public class UserApi : IUserApi
         }
     }
     
-    public async Task<ApiResult> MakeNewOrder(int userId, int roomId)
+    public async Task<ApiResult> MakeNewOrder(int? userId, int? roomId)
     {
         try
         {
@@ -100,7 +100,7 @@ public class UserApi : IUserApi
             return new ApiResult() { IsSuccess = false, ErrorMessage = ex.Message };
         }
     }
-    public async Task<ApiResult> ChangeStatusOrder(int userId, int roomId, int statusId, string description)
+    public async Task<ApiResult> ChangeStatusOrder(int? userId, int? roomId, int? statusId, string? description)
     {
         try
         {

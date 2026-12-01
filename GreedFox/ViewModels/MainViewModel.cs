@@ -53,4 +53,9 @@ public partial class MainViewModel : ViewModelBase
     {
         CurrentContentPage = new OrdersViewModel(this);
     }
+
+    public async Task GoToSelectedOrder(OrderDTO selectedOrder)
+    {
+        CurrentContentPage = new SelectedOrderViewModel(this, selectedOrder);
+    }
 }

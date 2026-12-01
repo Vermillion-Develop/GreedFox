@@ -23,12 +23,22 @@ public partial class OrdersViewModel : ViewModelBase
     private readonly MainViewModel _mainWindowModel;
     private IGameApi _gameApi;
 
+    [ObservableProperty]
+    private bool _roleManager;
     public ObservableCollection<OrderDTO> GettedOrders { get; } = new ObservableCollection<OrderDTO>();
 
     public OrdersViewModel(MainViewModel mainViewModel)
     {
         _mainWindowModel = mainViewModel;
         _gameApi = new GameApi();
+        if (LoginedUser.CurrentUser.RoleName == "Игрок")
+        {
+            RoleManager = false;
+        }
+        else
+        {
+            RoleManager = true;
+        }
         _ = GetOrdersAsync();
     }
 
@@ -40,6 +50,11 @@ public partial class OrdersViewModel : ViewModelBase
         {
             GettedOrders.Add(order);
         }
+    }
+
+    public async Task GoToSelectedOrder(OrderDTO selected)
+    {
+        await _mainWindowModel.GoToSelectedOrder(selected);
     }
 
     [RelayCommand]
