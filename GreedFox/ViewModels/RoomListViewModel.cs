@@ -64,4 +64,9 @@ public partial class RoomListViewModel : ViewModelBase
     {
         await _mainWindowModel.InsertToRoom(selectedRoom);
     }
+    [RelayCommand]
+    public async Task OpenRoomsList()
+    {
+        await _mainWindowModel.GoToRoom();
+    }
 }

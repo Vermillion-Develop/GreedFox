@@ -52,6 +52,12 @@ public partial class GameLibraryViewModel : ViewModelBase
         }
     }
 
+    [RelayCommand]
+    public async Task OpenRoomsList()
+    {
+        await _mainWindowModel.GoToRoom();
+    }
+
     private async Task GetAllGamesAsync()
     {
         var list = await _gameApi.GetAllGamesAsync();

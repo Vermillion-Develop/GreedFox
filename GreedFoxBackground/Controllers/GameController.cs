@@ -216,7 +216,7 @@ namespace GreedFoxBackground.Controllers
                 await _context.Players.AddAsync(newPlay);
                 await _context.SaveChangesAsync();
                 await transaction.CommitAsync();
-                return StatusCode(200);
+                return StatusCode(200, new {message = "Успешно присоединились"});
             }
             catch(Exception ex)
             {
