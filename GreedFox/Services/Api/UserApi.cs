@@ -82,4 +82,40 @@ public class UserApi : IUserApi
         }
     }
     
+    public async Task<ApiResult> MakeNewOrder(int userId, int roomId)
+    {
+        try
+        {
+            NewOrderRequestDTO request = new NewOrderRequestDTO() {UserId = userId, RoomId = roomId };
+            var response = await _httpClient.PostAsJsonAsync("api/User/makeOrder", request);
+            if(response.IsSuccessStatusCode)
+            {
+                return new ApiResult() { IsSuccess = true, ErrorMessage = await response.Content.ReadAsStringAsync()};
+            }
+            return new ApiResult() { IsSuccess = false, ErrorMessage = await response.Content.ReadAsStringAsync()};
+        }
+        catch (Exception ex)
+        {
+
+            return new ApiResult() { IsSuccess = false, ErrorMessage = ex.Message };
+        }
+    }
+    public async Task<ApiResult> ChangeStatusOrder(int userId, int roomId, int statusId, string description)
+    {
+        try
+        {
+            ChangeOrderRequestDTO request = new ChangeOrderRequestDTO() {UserId = userId, RoomId = roomId, Description = description, StatusId = statusId };
+            var response = await _httpClient.PostAsJsonAsync("api/User/changeStatus", request);
+            if(response.IsSuccessStatusCode)
+            {
+                return new ApiResult() { IsSuccess = true, ErrorMessage = await response.Content.ReadAsStringAsync()};
+            }
+            return new ApiResult() { IsSuccess = false, ErrorMessage = await response.Content.ReadAsStringAsync()};
+        }
+        catch (Exception ex)
+        {
+
+            return new ApiResult() { IsSuccess = false, ErrorMessage = ex.Message };
+        }
+    }
 }

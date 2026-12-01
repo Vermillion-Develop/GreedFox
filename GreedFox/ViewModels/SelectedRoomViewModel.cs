@@ -102,7 +102,14 @@ public partial class SelectedRoomViewModel : ViewModelBase
     [RelayCommand]
     public async Task MakeOrderToRoom()
     {
-
+        var result = await _userApi.MakeNewOrder(LoginedUser.CurrentUser.Id, SelectedRoom.Id);
+        if (result.IsSuccess)
+        {
+            var box = MessageBoxManager.GetMessageBoxStandard("Фыр-фыр-фыр", "Ваша заявка успешно доставлена, ожидайте", ButtonEnum.Ok, Icon.Plus).ShowAsync();
+            return;
+        }
+        var box1 = MessageBoxManager.GetMessageBoxStandard("Фыр-фыр-фыр", result.ErrorMessage, ButtonEnum.Ok, Icon.Plus).ShowAsync();
+        return;
     }
 
 
